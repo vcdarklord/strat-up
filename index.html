@@ -206,7 +206,9 @@
   .model p{color:var(--muted);font-size:.95rem}
   .about{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:start}
   .about .photo{border-radius:20px;overflow:hidden;aspect-ratio:1;border:1px solid var(--line);background:var(--ink2)}
+  .about .photo{position:relative}
   .about .photo img{width:100%;height:100%;object-fit:cover}
+  .about .photo .cap{position:absolute;left:12px;bottom:12px;background:rgba(9,13,22,.82);color:#fff;font-size:.8rem;padding:5px 10px;border-radius:8px}
   .about h2{font-size:clamp(1.8rem,4vw,2.4rem);color:#fff;line-height:1.15;margin-bottom:6px}
   .about .role{color:var(--orange);font-weight:600;margin-bottom:18px}
   .about p{color:var(--muted);margin-bottom:14px}
@@ -392,7 +394,7 @@
   <!-- ABOUT -->
   <section class="block" id="about" style="padding-top:0">
     <div class="wrap about">
-      <div class="photo reveal"><img src="images/vikash.jpg" alt="Vikash Choudhary" loading="lazy"></div>
+      <div class="photo reveal"><img src="images/vikash-floor.jpg" alt="Vikash Choudhary on the assembly line at CNH Industrial" loading="lazy"><span class="cap">On the line at CNH Industrial</span></div>
       <div class="reveal">
         <h2>Vikash Choudhary</h2>
         <p class="role">Founder, STRAT UP · Fractional operating partner</p>
