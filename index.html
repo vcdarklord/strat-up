@@ -25,6 +25,14 @@
   (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PDJNSJB9');
 </script>
 <!-- End Google Tag Manager -->
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-93KDJ32LKW"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-93KDJ32LKW');
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090D16'/%3E%3Crect x='14' y='36' width='9' height='14' rx='2' fill='%23ffffff'/%3E%3Crect x='27.5' y='27' width='9' height='23' rx='2' fill='%23ffffff'/%3E%3Crect x='41' y='16' width='9' height='34' rx='2' fill='%23FF7A1A'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -400,6 +408,7 @@
   document.querySelectorAll('[data-track]').forEach(el => el.addEventListener('click', () => {
     window.dataLayer = window.dataLayer || [];
     dataLayer.push({ event: 'lead_click', lead_method: el.dataset.track, lead_source: src });
+    gtag('event', 'lead_click', { lead_method: el.dataset.track, lead_source: src });
   }));
 
   /* Hide LinkedIn links that still hold placeholders */
