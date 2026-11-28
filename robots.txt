@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://strat-up.in/sitemap.xml
