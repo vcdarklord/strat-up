@@ -19,15 +19,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://strat-up.in/og-image.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"STRAT UP","url":"https://strat-up.in/","telephone":"+918239585497","email":"team@strat-up.in","areaServed":"Bangalore","address":{"@type":"PostalAddress","addressLocality":"North Bangalore","addressRegion":"Karnataka","addressCountry":"IN"}}</script>
+<!-- Google Tag Manager -->
 <script>
-  /* Analytics: paste your Google Analytics 4 Measurement ID (looks like G-XXXXXXX) below. Leave empty to disable. */
-  window.GA_ID = "";
   document.documentElement.classList.add("js");
-  if (window.GA_ID) {
-    var g=document.createElement("script"); g.async=true; g.src="https://www.googletagmanager.com/gtag/js?id="+window.GA_ID; document.head.appendChild(g);
-    window.dataLayer=window.dataLayer||[]; window.gtag=function(){dataLayer.push(arguments)}; gtag("js",new Date()); gtag("config",window.GA_ID);
-  }
+  (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PDJNSJB9');
 </script>
+<!-- End Google Tag Manager -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090D16'/%3E%3Crect x='14' y='36' width='9' height='14' rx='2' fill='%23ffffff'/%3E%3Crect x='27.5' y='27' width='9' height='23' rx='2' fill='%23ffffff'/%3E%3Crect x='41' y='16' width='9' height='34' rx='2' fill='%23FF7A1A'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -187,6 +184,7 @@
 </style>
 </head>
 <body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PDJNSJB9" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <header>
   <div class="wrap nav">
@@ -394,12 +392,14 @@
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
   /* Source tracking: print strat-up.in/?src=card on the visiting card QR code */
+  window.dataLayer = window.dataLayer || [];
   const src = (new URLSearchParams(location.search).get('src') || 'direct').replace(/[^a-z0-9_]/gi,'').slice(0,30) || 'direct';
   document.getElementById('src-field').value = src;
 
   /* Count clicks on call, WhatsApp, email and form buttons */
   document.querySelectorAll('[data-track]').forEach(el => el.addEventListener('click', () => {
-    if (window.gtag) gtag('event', 'lead_click', { method: el.dataset.track, source: src });
+    window.dataLayer = window.dataLayer || [];
+    dataLayer.push({ event: 'lead_click', lead_method: el.dataset.track, lead_source: src });
   }));
 
   /* Hide LinkedIn links that still hold placeholders */
