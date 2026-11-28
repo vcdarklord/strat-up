@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STRAT UP | Execution Partner for Manufacturers and Startups, North Bangalore</title>
+<meta name="description" content="STRAT UP helps manufacturers and startups in North Bangalore solve plant setup, engineering, hiring and branding problems with one hands on team.">
+<meta name="author" content="Dell-13">
+<meta name="theme-color" content="#090D16">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090D16'/%3E%3Crect x='14' y='36' width='9' height='14' rx='2' fill='%23ffffff'/%3E%3Crect x='27.5' y='27' width='9' height='23' rx='2' fill='%23ffffff'/%3E%3Crect x='41' y='16' width='9' height='34' rx='2' fill='%23FF7A1A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#090D16; --ink2:#111827; --line:#1F2937;
+    --orange:#FF7A1A; --orange-dark:#E5650A;
+    --text:#E5E7EB; --muted:#9CA3AF; --light:#F7F7F5;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;background:var(--ink);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,.brand{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-0.02em}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:20;background:rgba(9,13,22,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{display:flex;align-items:center;gap:10px}
+  .logo svg{width:38px;height:38px}
+  .brand{font-size:1.35rem;font-weight:700;color:#fff}
+  .brand span{color:var(--orange)}
+
+  /* Buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:600;border-radius:12px;padding:14px 22px;transition:transform .15s,background .15s}
+  .btn:active{transform:scale(.97)}
+  .btn-call{background:var(--orange);color:#fff}
+  .btn-call:hover{background:var(--orange-dark)}
+  .btn-wa{border:1.5px solid #374151;color:#fff}
+  .btn-wa:hover{border-color:#25D366}
+  .btn svg{width:20px;height:20px}
+  .nav .btn{padding:10px 16px;font-size:.95rem}
+
+  /* Hero */
+  .hero{padding:72px 0 56px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-180px;top:-120px;width:520px;height:520px;background:radial-gradient(circle,rgba(255,122,26,.22),transparent 65%);pointer-events:none}
+  .tag{display:inline-block;font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--orange);background:rgba(255,122,26,.1);padding:6px 12px;border-radius:999px;margin-bottom:20px}
+  .hero h1{font-size:clamp(2.3rem,6.5vw,4.2rem);line-height:1.05;color:#fff;max-width:820px}
+  .hero h1 em{font-style:normal;color:var(--orange)}
+  .hero p{font-size:clamp(1.05rem,2.4vw,1.25rem);color:var(--muted);max-width:620px;margin:22px 0 32px}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px}
+
+  /* Proof */
+  .proof{background:var(--ink2);border-block:1px solid var(--line);padding:44px 0}
+  .proof-label{color:var(--muted);font-size:.95rem;margin-bottom:22px}
+  .proof-label strong{color:#fff}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .stat b{display:block;font-family:"Space Grotesk";font-size:clamp(1.7rem,4vw,2.5rem);color:var(--orange);line-height:1.1}
+  .stat span{color:var(--muted);font-size:.92rem}
+
+  /* Sections */
+  section.block{padding:84px 0}
+  .head{max-width:640px;margin-bottom:44px}
+  .head h2{font-size:clamp(1.8rem,4vw,2.6rem);color:#fff;line-height:1.15;margin-bottom:12px}
+  .head p{color:var(--muted)}
+
+  /* Problems */
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .card{background:var(--ink2);border:1px solid var(--line);border-radius:18px;padding:28px;transition:border-color .2s,transform .2s}
+  .card:hover{border-color:var(--orange);transform:translateY(-3px)}
+  .card .ico{width:46px;height:46px;border-radius:12px;background:rgba(255,122,26,.12);display:grid;place-items:center;margin-bottom:18px}
+  .card .ico svg{width:24px;height:24px;stroke:var(--orange)}
+  .card h3{font-size:1.3rem;color:#fff;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:.97rem;margin-bottom:14px}
+  .card .lead{font-size:.85rem;color:var(--orange);font-weight:600}
+
+  /* Steps */
+  .light{background:var(--light);color:#1F2937}
+  .light .head h2{color:var(--ink)}
+  .light .head p{color:#4B5563}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:s}
+  .step{background:#fff;border-radius:18px;padding:30px;border:1px solid #E5E7EB}
+  .step::before{counter-increment:s;content:"0" counter(s);font-family:"Space Grotesk";font-weight:700;font-size:2.2rem;color:var(--orange);display:block;margin-bottom:10px}
+  .step h3{font-size:1.25rem;color:var(--ink);margin-bottom:6px}
+  .step p{color:#4B5563;font-size:.97rem}
+
+  /* Gallery */
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .gallery figure{aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#1F2937,#111827);position:relative}
+  .gallery figure:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+  .gallery img{width:100%;height:100%;object-fit:cover}
+  .gallery figcaption{position:absolute;left:12px;bottom:12px;background:rgba(9,13,22,.8);color:#fff;font-size:.8rem;padding:5px 10px;border-radius:8px}
+
+  /* Team */
+  .team{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .member{background:var(--ink2);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+  .member .photo{aspect-ratio:1;background:linear-gradient(135deg,#1F2937,#0F172A)}
+  .member .photo img{width:100%;height:100%;object-fit:cover}
+  .member .info{padding:18px}
+  .member h3{color:#fff;font-size:1.15rem}
+  .member p{color:var(--muted);font-size:.88rem;margin:4px 0 12px}
+  .member a{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;font-weight:600;color:var(--orange)}
+  .member a svg{width:16px;height:16px;fill:currentColor}
+
+  /* Final CTA */
+  .final{background:var(--orange);color:#fff;text-align:center;padding:84px 0}
+  .final h2{font-size:clamp(1.9rem,4.5vw,3rem);line-height:1.1;margin-bottom:14px}
+  .final p{opacity:.92;font-size:1.1rem;margin-bottom:30px}
+  .final .btn-call{background:var(--ink);font-size:1.1rem;padding:18px 30px}
+  .final .btn-call:hover{background:#000}
+  .final .btn-wa{border-color:rgba(255,255,255,.6)}
+  .final .cta-row{justify-content:center}
+  .contact-line{margin-top:28px;font-size:.98rem;opacity:.95}
+  .contact-line a{text-decoration:underline;text-underline-offset:3px}
+
+  footer{padding:30px 0 100px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+  /* Sticky mobile call bar */
+  .callbar{display:none}
+
+  /* Reveal */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:860px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .cards,.steps{grid-template-columns:1fr}
+    .team{grid-template-columns:repeat(2,1fr)}
+    .gallery{grid-template-columns:repeat(2,1fr)}
+    .gallery figure:first-child{grid-column:span 2;grid-row:auto;aspect-ratio:16/10}
+    .nav .btn span{display:none}
+  }
+  @media (max-width:640px){
+    .hero{padding:52px 0 44px}
+    .cta-row .btn{flex:1}
+    section.block{padding:64px 0}
+    .callbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;gap:10px}
+    .callbar a{flex:1;padding:15px;border-radius:14px;font-weight:600;display:flex;justify-content:center;align-items:center;gap:8px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+    .callbar .c{background:var(--orange);color:#fff}
+    .callbar .w{background:#25D366;color:#fff}
+    .callbar svg{width:20px;height:20px}
+  }
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="logo" aria-label="STRAT UP home">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="14" fill="#111827" stroke="#1F2937"/>
+        <rect x="14" y="36" width="9" height="14" rx="2" fill="#fff"/>
+        <rect x="27.5" y="27" width="9" height="23" rx="2" fill="#fff"/>
+        <rect x="41" y="16" width="9" height="34" rx="2" fill="#FF7A1A"/>
+      </svg>
+      <span class="brand">STRAT <span>UP</span></span>
+    </a>
+    <a href="tel:+918239585497" class="btn btn-call">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+      <span>Call us</span>
+    </a>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="tag">North Bangalore · Execution Partner</span>
+      <h1>From empty shed to running plant. <em>We get it done.</em></h1>
+      <p>STRAT UP helps manufacturers and startups solve setup, engineering, hiring and branding problems with one hands on team that works on your floor, not from a slide deck.</p>
+      <div class="cta-row">
+        <a href="tel:+918239585497" class="btn btn-call">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+          Call +91 82395 85497
+        </a>
+        <a href="https://wa.me/918239585497?text=Hi%20STRAT%20UP%2C%20I%20got%20your%20card%20and%20would%20like%20to%20talk." class="btn btn-wa" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="#25D366"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
+          WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROOF -->
+  <section class="proof">
+    <div class="wrap">
+      <p class="proof-label">Recent project: <strong>a defence vehicle manufacturer</strong>, taken from a bare leased shed to production readiness.</p>
+      <div class="stats">
+        <div class="stat reveal"><b>50,000+</b><span>sq. ft. facility set up</span></div>
+        <div class="stat reveal"><b>₹80 Cr+</b><span>capex executed</span></div>
+        <div class="stat reveal"><b>Under 10</b><span>months, shed to production</span></div>
+        <div class="stat reveal"><b>30+</b><span>vehicles per month ramp plan</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEMS -->
+  <section class="block">
+    <div class="wrap">
+      <div class="head reveal">
+        <h2>Where are you stuck right now?</h2>
+        <p>Bring us the whole project or just the one problem slowing you down. Each area is led by a partner who has done it on the ground.</p>
+      </div>
+      <div class="cards">
+        <div class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 21V9l6 4V9l6 4V5l6 4v12z"/></svg></div>
+          <h3>Plant setup running late?</h3>
+          <p>Leased shed fit outs and greenfield builds, vendor coordination, statutory approvals, capex tracking and shop floor readiness.</p>
+          <span class="lead">Led by Vikash</span>
+        </div>
+        <div class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></div>
+          <h3>Engineering or R&amp;D gaps?</h3>
+          <p>Product and vehicle engineering, 3D CAD, R&amp;D lab setup, process layout and tooling so your line builds what your drawings promise.</p>
+          <span class="lead">Led by Farzan</span>
+        </div>
+        <div class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></div>
+          <h3>Can't hire fast enough?</h3>
+          <p>Technical and leadership hiring, shop floor workforce planning, HR systems and onboarding that keep pace with your ramp up.</p>
+          <span class="lead">Led by Arpita</span>
+        </div>
+        <div class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 11l18-8v18L3 13z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></div>
+          <h3>Brand not matching your ambition?</h3>
+          <p>Brand identity, digital presence and launch campaigns that make customers and investors take you seriously.</p>
+          <span class="lead">Led by Ashmita</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW WE WORK -->
+  <section class="block light">
+    <div class="wrap">
+      <div class="head reveal">
+        <h2>Simple to start.</h2>
+        <p>No long proposals before we understand your problem.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><h3>Quick call</h3><p>Tell us where things are stuck. Fifteen minutes is usually enough to know if we can help.</p></div>
+        <div class="step reveal"><h3>Site visit</h3><p>We walk your shed, plant or office and map what is actually blocking progress.</p></div>
+        <div class="step reveal"><h3>We execute with you</h3><p>Our partners work alongside your team until the problem is solved, not just reported.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="block">
+    <div class="wrap">
+      <div class="head reveal">
+        <h2>Built on the ground.</h2>
+        <p>Snapshots from our recent shed to production project.</p>
+      </div>
+      <div class="gallery reveal">
+        <!-- Replace with your photos. Remove client logos, vehicles and signage before uploading. -->
+        <figure><img src="images/project-1.jpg" alt="Production floor after setup" loading="lazy" onerror="this.remove()"><figcaption>Production floor</figcaption></figure>
+        <figure><img src="images/project-2.jpg" alt="Shed before fit out" loading="lazy" onerror="this.remove()"><figcaption>Before</figcaption></figure>
+        <figure><img src="images/project-3.jpg" alt="Assembly line installation" loading="lazy" onerror="this.remove()"><figcaption>Line installation</figcaption></figure>
+        <figure><img src="images/project-4.jpg" alt="R&amp;D lab" loading="lazy" onerror="this.remove()"><figcaption>R&amp;D lab</figcaption></figure>
+        <figure><img src="images/project-5.jpg" alt="Utilities and services" loading="lazy" onerror="this.remove()"><figcaption>Utilities</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="block" style="padding-top:0">
+    <div class="wrap">
+      <div class="head reveal">
+        <h2>The people you'll actually work with.</h2>
+        <p>Four partners, four disciplines, one accountable team.</p>
+      </div>
+      <div class="team">
+        <!-- Replace LINKEDIN_URL placeholders with real profile links -->
+        <div class="member reveal"><div class="photo"><img src="images/vikash.jpg" alt="Vikash" loading="lazy" onerror="this.remove()"></div><div class="info"><h3>Vikash</h3><p>Plant Setup, Operations &amp; Strategy</p><a href="LINKEDIN_URL_VIKASH" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5z"/></svg>LinkedIn</a></div></div>
+        <div class="member reveal"><div class="photo"><img src="images/farzan.jpg" alt="Farzan" loading="lazy" onerror="this.remove()"></div><div class="info"><h3>Farzan</h3><p>Engineering &amp; Strategy</p><a href="LINKEDIN_URL_FARZAN" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5z"/></svg>LinkedIn</a></div></div>
+        <div class="member reveal"><div class="photo"><img src="images/arpita.jpg" alt="Arpita" loading="lazy" onerror="this.remove()"></div><div class="info"><h3>Arpita</h3><p>HR &amp; Talent Strategy</p><a href="LINKEDIN_URL_ARPITA" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5z"/></svg>LinkedIn</a></div></div>
+        <div class="member reveal"><div class="photo"><img src="images/ashmita.jpg" alt="Ashmita" loading="lazy" onerror="this.remove()"></div><div class="info"><h3>Ashmita</h3><p>Digital Marketing &amp; Branding</p><a href="LINKEDIN_URL_ASHMITA" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5z"/></svg>LinkedIn</a></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final">
+    <div class="wrap">
+      <h2>Met us at your door?<br>Let's continue the conversation.</h2>
+      <p>One call. No sales pitch. Just your problem and how we'd solve it.</p>
+      <div class="cta-row">
+        <a href="tel:+918239585497" class="btn btn-call">Call +91 82395 85497</a>
+        <a href="https://wa.me/918239585497?text=Hi%20STRAT%20UP%2C%20I%20got%20your%20card%20and%20would%20like%20to%20talk." class="btn btn-wa" target="_blank" rel="noopener">WhatsApp us</a>
+      </div>
+      <p class="contact-line"><a href="mailto:team@strat-up.in">team@strat-up.in</a> · North Bangalore, Karnataka</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> STRAT UP. All rights reserved.</span>
+    <span>Execution partner for manufacturers and startups.</span>
+  </div>
+</footer>
+
+<!-- Sticky call bar on phones -->
+<div class="callbar">
+  <a class="c" href="tel:+918239585497"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Call</a>
+  <a class="w" href="https://wa.me/918239585497?text=Hi%20STRAT%20UP%2C%20I%20got%20your%20card%20and%20would%20like%20to%20talk." target="_blank" rel="noopener">WhatsApp</a>
+</div>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: .15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
