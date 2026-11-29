@@ -1,0 +1,19 @@
+---
+layout: base.njk
+---
+<div class="wrap">
+  <div class="author-head">
+    <div class="avatar lg">{% if photo %}<img src="{{ photo }}" alt="{{ name }}">{% else %}{{ name | first }}{% endif %}</div>
+    <div>
+      <span class="tag">Author</span>
+      <h1 style="font-size:clamp(2rem,5vw,2.8rem);margin:12px 0 6px">{{ name }}</h1>
+      <p style="color:var(--orange);font-weight:600">{{ role }}</p>
+      <div class="prose" style="color:var(--muted);margin-top:10px;max-width:680px">{{ content | safe }}</div>
+      {% if linkedin %}<p style="margin-top:12px"><a href="{{ linkedin }}" target="_blank" rel="noopener" style="color:var(--orange);font-weight:600">LinkedIn profile</a></p>{% endif %}
+    </div>
+  </div>
+  {% set mine = collections.posts | byAuthor(page.fileSlug) %}
+  <h2 style="font-size:1.5rem;margin-bottom:20px">Articles by {{ name }}</h2>
+  {% if mine.length %}<div class="posts">{% for post in mine %}{% include "card.njk" %}{% endfor %}</div>
+  {% else %}<div class="empty">No articles published yet.</div>{% endif %}
+</div>

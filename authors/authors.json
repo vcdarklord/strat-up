@@ -1,0 +1,8 @@
+{
+  "layout": "author.njk",
+  "permalink": "/blog/authors/{{ page.fileSlug }}/",
+  "eleventyComputed": {
+    "title": "{{ name }}",
+    "description": "Articles by {{ name }}, {{ role }}, on the STRAT UP blog."
+  }
+}

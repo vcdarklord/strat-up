@@ -1,0 +1,29 @@
+---
+layout: base.njk
+ogType: article
+---
+{% set a = collections.authors | findAuthor(author) %}
+<article class="post narrow">
+  {% if category %}<span class="tag">{{ category }}</span>{% endif %}
+  <h1>{{ title }}</h1>
+  {% if description %}<p class="lead">{{ description }}</p>{% endif %}
+  <div class="meta">
+    {% if a %}<a href="{{ a.url }}"><b style="color:#fff">{{ a.data.name }}</b></a>{% endif %}
+    <span>{{ page.date | readableDate }}</span>
+    <span>{{ content | readingTime }} min read</span>
+  </div>
+  {% if image %}<div class="cover"><img src="{{ image }}" alt="{{ imageAlt or title }}"></div>{% endif %}
+  <div class="prose">{{ content | safe }}</div>
+  {% if a %}
+  <div class="author-box">
+    <a class="avatar" href="{{ a.url }}">{% if a.data.photo %}<img src="{{ a.data.photo }}" alt="{{ a.data.name }}">{% else %}{{ a.data.name | first }}{% endif %}</a>
+    <div><b>{{ a.data.name }}</b><p>{{ a.data.role }}</p><p><a href="{{ a.url }}" style="color:var(--orange);font-weight:600">More from {{ a.data.name }}</a></p></div>
+  </div>
+  {% endif %}
+  <div class="cta">
+    <h2>Stuck on something like this?</h2>
+    <p>Bring us your toughest problem. One call, no sales pitch.</p>
+    <a href="/#enquiry" data-track="blog_cta">Talk to STRAT UP</a>
+  </div>
+</article>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":{{ title | json | safe }},"description":{{ (description or "") | json | safe }},"datePublished":"{{ page.date | isoDate }}","image":"https://strat-up.in{{ image or '/og-image.png' }}","mainEntityOfPage":"https://strat-up.in{{ page.url }}","author":{"@type":"Person","name":{{ (a.data.name if a else "STRAT UP") | json | safe }},"url":"https://strat-up.in{{ a.url if a else '/' }}"},"publisher":{"@type":"Organization","name":"STRAT UP","logo":{"@type":"ImageObject","url":"https://strat-up.in/brand/strat-up-icon.png"}}}</script>

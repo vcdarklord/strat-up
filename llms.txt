@@ -33,3 +33,4 @@
 - [Home](https://strat-up.in/): services, case studies, testimonials, FAQ and contact
 - [FAQ](https://strat-up.in/#faq)
 - [About Vikash Choudhary](https://strat-up.in/#about)
+- [Blog](https://strat-up.in/blog/): practical guides on defence licensing, plant setup, fundraising and operations

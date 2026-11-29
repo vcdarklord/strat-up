@@ -1,0 +1,62 @@
+# STRAT UP blog editor (Decap CMS). Log in at https://strat-up.in/admin
+backend:
+  name: github
+  repo: vcdarklord/strat-up
+  branch: main
+  base_url: https://api.netlify.com
+  # Guest authors without write access submit drafts from their own copy;
+  # only repository owners and collaborators can publish.
+  open_authoring: true
+
+# Every post goes Draft, In review, Ready, then Publish
+publish_mode: editorial_workflow
+
+site_url: https://strat-up.in
+display_url: https://strat-up.in
+logo_url: https://strat-up.in/brand/strat-up-icon.png
+
+media_folder: images/blog
+public_folder: /images/blog
+
+collections:
+  - name: posts
+    label: Blog posts
+    label_singular: Blog post
+    folder: blog/posts
+    create: true
+    slug: "{{slug}}"
+    preview_path: "blog/{{slug}}"
+    summary: "{{title}} ({{date}})"
+    sortable_fields: [date, title]
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Short summary (shown in search results, about 150 characters), name: description, widget: text }
+      - { label: Publish date, name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "DD MMM YYYY", time_format: false }
+      - label: Author
+        name: author
+        widget: relation
+        collection: authors
+        value_field: "{{slug}}"
+        search_fields: [name]
+        display_fields: [name]
+      - label: Category
+        name: category
+        widget: select
+        options: ["Defence & Licensing", "Plant Setup", "Fundraising & Governance", "Operations", "Founder Notes"]
+      - { label: Cover image, name: image, widget: image, required: false }
+      - { label: Cover image description, name: imageAlt, widget: string, required: false }
+      - { label: Article, name: body, widget: markdown }
+
+  - name: authors
+    label: Authors
+    label_singular: Author
+    folder: authors
+    create: true
+    slug: "{{name}}"
+    identifier_field: name
+    fields:
+      - { label: Full name, name: name, widget: string }
+      - { label: Role or title, name: role, widget: string }
+      - { label: Photo, name: photo, widget: image, required: false }
+      - { label: LinkedIn URL, name: linkedin, widget: string, required: false }
+      - { label: Short bio, name: body, widget: markdown }

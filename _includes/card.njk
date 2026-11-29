@@ -1,0 +1,10 @@
+{% set pa = collections.authors | findAuthor(post.data.author) %}
+<a class="post-card" href="{{ post.url }}">
+  <div class="thumb">{% if post.data.image %}<img src="{{ post.data.image }}" alt="" loading="lazy">{% endif %}</div>
+  <div class="body">
+    {% if post.data.category %}<span class="tag" style="align-self:flex-start">{{ post.data.category }}</span>{% endif %}
+    <h2>{{ post.data.title }}</h2>
+    <p>{{ post.data.description }}</p>
+    <div class="meta" style="margin-top:auto">{% if pa %}<span>{{ pa.data.name }}</span>{% endif %}<span>{{ post.date | readableDate }}</span></div>
+  </div>
+</a>
