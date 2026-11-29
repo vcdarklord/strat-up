@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ metaTitle or title }} | STRAT UP</title>
+<meta name="description" content="{{ description }}">
+<meta name="author" content="Dell-13">
+<meta name="theme-color" content="#090D16">
+<link rel="canonical" href="https://strat-up.in{{ page.url }}">
+<meta property="og:type" content="{{ ogType or 'website' }}">
+<meta property="og:site_name" content="STRAT UP">
+<meta property="og:url" content="https://strat-up.in{{ page.url }}">
+<meta property="og:title" content="{{ metaTitle or title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:image" content="https://strat-up.in{{ image or '/og-image.png' }}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/brand/strat-up-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/brand/strat-up-icon.png">
+<link rel="alternate" type="application/rss+xml" title="STRAT UP blog" href="/blog/feed.xml">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PDJNSJB9');</script>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-93KDJ32LKW"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-93KDJ32LKW');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>{% include "blog-styles.css" %}</style>
+{% if schema %}<script type="application/ld+json">{{ schema | json | safe }}</script>{% endif %}
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PDJNSJB9" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header>
+  <div class="wrap nav">
+    <a href="/" class="logo" aria-label="STRAT UP home"><img src="/brand/strat-up-mark-on-dark.svg" alt="" width="38" height="38"><span class="brand">STRAT <span>UP</span></span></a>
+    <nav class="navlinks">
+      <a href="/" class="hide-sm">Home</a>
+      <a href="/blog/" class="{% if '/blog/' in page.url %}active{% endif %}">Blog</a>
+      <a href="tel:+918239585497" class="btn" data-track="call_blog">Call us</a>
+    </nav>
+  </div>
+</header>
+<main>
+{{ content | safe }}
+</main>
+<footer>
+  <div class="wrap">
+    <span>© <script>document.currentScript.replaceWith(new Date().getFullYear())</script> STRAT UP. Bring us your toughest problem.</span>
+    <span><a href="/">strat-up.in</a> · <a href="https://www.linkedin.com/company/strat-up-in/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.instagram.com/strat_up_in/" target="_blank" rel="noopener">Instagram</a></span>
+  </div>
+</footer>
+<script>
+document.querySelectorAll('[data-track]').forEach(function(el){el.addEventListener('click',function(){window.dataLayer=window.dataLayer||[];dataLayer.push({event:'lead_click',lead_method:el.dataset.track,lead_source:'blog'});if(window.gtag)gtag('event','lead_click',{lead_method:el.dataset.track,lead_source:'blog'});});});
+</script>
+</body>
+</html>

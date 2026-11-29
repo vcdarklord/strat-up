@@ -1,0 +1,19 @@
+---
+layout: base.njk
+title: Blog
+metaTitle: Insights on defence, manufacturing and building companies
+description: Practical guides from STRAT UP on defence licensing, plant setup, fundraising, operations and building defence and manufacturing companies in India.
+permalink: /blog/
+---
+<div class="wrap">
+  <div class="page-head">
+    <span class="tag">STRAT UP Blog</span>
+    <h1>Notes from the shop floor.</h1>
+    <p>Practical guides on defence licensing, plant setup, fundraising and operations, written by people who have done the work.</p>
+  </div>
+  {% if collections.posts.length %}
+  <div class="posts">{% for post in collections.posts %}{% include "card.njk" %}{% endfor %}</div>
+  {% else %}
+  <div class="empty">First articles coming soon. Meanwhile, <a href="/#enquiry" style="color:var(--orange);font-weight:600">bring us your toughest problem</a>.</div>
+  {% endif %}
+</div>
