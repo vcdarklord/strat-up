@@ -1,0 +1,65 @@
+---
+layout: base.njk
+title: Join the STRAT UP vendor network
+metaTitle: Vendor registration for plant setup projects in Bengaluru
+description: Join STRAT UP's vetted vendor network for factory and plant setup projects in Bengaluru. Free to join. Selected on merit. We never take fees or commissions from vendors.
+permalink: /vendors/
+---
+<div class="wrap">
+  <div class="page-head">
+    <span class="tag">For vendors and sub contractors</span>
+    <h1>Join the STRAT UP vendor network.</h1>
+    <p>We set up plants for defence and manufacturing companies in Bengaluru, and recommend the best vendors we know for each job. Clients contract you directly, at your price. If you deliver quality on time, we want to know you.</p>
+  </div>
+  <div class="free"><b>Free to join. Always.</b> We never take joining fees, listing fees or commissions from vendors. You are recommended on merit alone. Any vendor offering gifts or payments to be recommended is removed from the network.</div>
+
+  <h2 class="sec">How vetting works</h2>
+  <div class="steps-v">
+    <div><i>01</i><b>Apply</b><span>Fill in the form below. It takes about five minutes.</span></div>
+    <div><i>02</i><b>Screen and call</b><span>We review your category, capacity and location, then set up a short call.</span></div>
+    <div><i>03</i><b>Verify</b><span>We check documents and certifications privately, and speak to two past clients.</span></div>
+    <div><i>04</i><b>Visit and approve</b><span>For critical categories we visit your factory or a live site before approval.</span></div>
+  </div>
+
+  <h2 class="sec">Vendor tiers</h2>
+  <div class="tiers">
+    <div><b>Registered</b><span>Applied and screened.</span></div>
+    <div><b>Verified</b><span>Documents, references and call completed.</span></div>
+    <div><b>Proven</b><span>Delivered on a STRAT UP project with a strong score.</span></div>
+    <div><b>Preferred</b><span>Consistently strong on several projects. Recommended first.</span></div>
+  </div>
+  <p style="color:var(--muted);margin:-20px 0 40px">After every project, vendors are scored on quality, time, cost, safety and communication. Approved vendors are recommended for suitable projects; joining does not guarantee work.</p>
+
+  <h2 class="sec">Apply now</h2>
+  <form class="form" name="vendor-application" method="POST" action="/vendors/thanks/" data-netlify="true" netlify-honeypot="bot-field">
+    <input type="hidden" name="form-name" value="vendor-application">
+    <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+    <div class="row">
+      <label>Company name<input name="company" required autocomplete="organization"></label>
+      <label>Contact person<input name="contact" required autocomplete="name"></label>
+    </div>
+    <div class="row">
+      <label>Phone<input name="phone" type="tel" required inputmode="tel" pattern="[0-9+ ]{10,15}" title="10 to 15 digits" autocomplete="tel"></label>
+      <label>Email<input name="email" type="email" required autocomplete="email"></label>
+    </div>
+    <fieldset><legend>Categories you work in</legend><div class="checks"><label><input type="checkbox" name="categories" value="Civil works"> Civil works</label><label><input type="checkbox" name="categories" value="PEB and structural steel"> PEB and structural steel</label><label><input type="checkbox" name="categories" value="MEP"> MEP</label><label><input type="checkbox" name="categories" value="Electrical"> Electrical</label><label><input type="checkbox" name="categories" value="HVAC"> HVAC</label><label><input type="checkbox" name="categories" value="Fire safety"> Fire safety</label><label><input type="checkbox" name="categories" value="Racking and storage"> Racking and storage</label><label><input type="checkbox" name="categories" value="Material handling"> Material handling</label><label><input type="checkbox" name="categories" value="Machinery"> Machinery</label><label><input type="checkbox" name="categories" value="Tooling"> Tooling</label><label><input type="checkbox" name="categories" value="Utilities and compressed air"> Utilities and compressed air</label><label><input type="checkbox" name="categories" value="IT and networking"> IT and networking</label><label><input type="checkbox" name="categories" value="CCTV and security"> CCTV and security</label><label><input type="checkbox" name="categories" value="Interiors and office fit out"> Interiors and office fit out</label><label><input type="checkbox" name="categories" value="Paint booths"> Paint booths</label><label><input type="checkbox" name="categories" value="Cleanrooms and ESD"> Cleanrooms and ESD</label><label><input type="checkbox" name="categories" value="Testing labs"> Testing labs</label><label><input type="checkbox" name="categories" value="Statutory approvals and liaison"> Statutory approvals and liaison</label><label><input type="checkbox" name="categories" value="Manpower"> Manpower</label><label><input type="checkbox" name="categories" value="Logistics"> Logistics</label></div></fieldset>
+    <div class="row">
+      <label>Based in (area, city)<input name="location" required placeholder="e.g. Peenya, Bengaluru"></label>
+      <label>Areas you serve<input name="regions" placeholder="e.g. All of Bengaluru, Hoskote, Devanahalli"></label>
+    </div>
+    <div class="row">
+      <label>Team size<select name="team_size"><option>1 to 10</option><option>11 to 50</option><option>51 to 200</option><option>200+</option></select></label>
+      <label>Years in business<select name="years"><option>Under 3</option><option>3 to 10</option><option>10 to 20</option><option>20+</option></select></label>
+    </div>
+    <div class="row">
+      <label>Typical project size<select name="project_size"><option>Under ₹10 lakh</option><option>₹10 lakh to ₹1 crore</option><option>₹1 to 10 crore</option><option>Above ₹10 crore</option></select></label>
+      <label>Certifications (ISO, AS9100, NABL and so on)<input name="certifications"></label>
+    </div>
+    <label>Defence or aerospace experience, if any<input name="defence_experience"></label>
+    <label>Two or three notable past projects<textarea name="past_projects" rows="4" required></textarea></label>
+    <label>Website or company profile link<input name="website" type="url" placeholder="https://"></label>
+    <label class="consent"><input type="checkbox" name="consent" value="yes" required><span>I agree to STRAT UP storing and using these details to evaluate my company and contact me about projects, as described in the <a href="/privacy/" style="color:var(--orange)">privacy policy</a>.</span></label>
+    <button type="submit" data-track="vendor_apply">Apply to join the network</button>
+    <p style="color:var(--muted);font-size:.85rem">Please do not upload or share GST, PAN or bank details here. We collect documents privately during verification.</p>
+  </form>
+</div>

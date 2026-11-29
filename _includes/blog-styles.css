@@ -59,3 +59,31 @@ footer{padding:30px 0 40px;color:var(--muted);font-size:.85rem;border-top:1px so
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 footer a{color:var(--orange);font-weight:600}
 @media (max-width:860px){.posts{grid-template-columns:1fr}.navlinks .hide-sm{display:none}.author-head{flex-direction:column;align-items:flex-start}}
+.form{background:var(--ink2);border:1px solid var(--line);border-radius:18px;padding:28px;display:grid;gap:16px;margin-bottom:70px}
+.form label{display:grid;gap:6px;font-size:.92rem;font-weight:500}
+.form input,.form select,.form textarea{font:inherit;color:#fff;background:var(--ink);border:1px solid #374151;border-radius:10px;padding:12px 14px;width:100%}
+.form input:focus,.form select:focus,.form textarea:focus{outline:2px solid var(--orange);outline-offset:1px;border-color:transparent}
+.form .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form fieldset{border:1px solid #374151;border-radius:12px;padding:16px}
+.form legend{padding:0 6px;font-weight:600;font-size:.92rem}
+.checks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 16px}
+.checks label{display:flex;gap:8px;align-items:center;font-weight:400;font-size:.9rem}
+.checks input,.consent input{width:auto}
+.consent{display:flex!important;gap:10px;align-items:flex-start;font-weight:400!important;color:var(--muted)}
+.form button{border:0;cursor:pointer;font:inherit;font-weight:600;background:var(--orange);color:#fff;border-radius:12px;padding:15px 22px}
+.form button:hover{background:var(--orange-dark)}
+.hp{position:absolute;left:-9999px}
+.steps-v{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:10px 0 40px}
+.steps-v div{background:var(--ink2);border:1px solid var(--line);border-radius:16px;padding:20px}
+.steps-v b{display:block;color:#fff;margin:6px 0 4px}
+.steps-v span{color:var(--muted);font-size:.9rem}
+.steps-v i{font-style:normal;color:var(--orange);font-weight:700}
+.tiers{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:40px}
+.tiers div{border:1px dashed #374151;border-radius:16px;padding:18px}
+.tiers b{color:var(--orange);display:block}
+.tiers span{color:var(--muted);font-size:.9rem}
+.free{background:rgba(255,122,26,.08);border:1px solid rgba(255,122,26,.35);border-radius:18px;padding:22px 24px;margin-bottom:40px}
+.free b{color:#fff}
+h2.sec{font-size:1.5rem;margin:10px 0 16px}
+.legal h2{font-size:1.3rem;margin-top:1.8em}
+@media (max-width:860px){.form .row,.checks,.steps-v,.tiers{grid-template-columns:1fr}}
