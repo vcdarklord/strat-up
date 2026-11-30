@@ -229,7 +229,11 @@
   .bench span{color:var(--muted);font-size:.88rem}
   @media (max-width:860px){
     .hero-grid,.about{grid-template-columns:1fr}
-    .hero-photo{max-width:320px;aspect-ratio:1}
+    .hero-photo{display:flex;align-items:center;gap:14px;aspect-ratio:auto;max-width:none;padding:12px;border-radius:18px;margin-top:6px}
+    .hero-photo img{flex:none;width:72px;height:72px;border-radius:50%}
+    .hero-photo .badge{position:static;background:none;backdrop-filter:none;padding:0}
+    .hero-photo .badge b{font-size:1.05rem}
+    .hero-photo .badge span{font-size:.82rem}
     .cards.three,.cases,.models{grid-template-columns:1fr}
     .bench{grid-template-columns:repeat(2,1fr)}
   }
