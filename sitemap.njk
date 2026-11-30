@@ -6,6 +6,8 @@ eleventyExcludeFromCollections: true
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://strat-up.in/</loc></url>
   <url><loc>https://strat-up.in/blog/</loc></url>
+  <url><loc>https://strat-up.in/vendors/</loc></url>
+  <url><loc>https://strat-up.in/privacy/</loc></url>
 {%- for post in collections.posts %}
   <url><loc>https://strat-up.in{{ post.url }}</loc><lastmod>{{ post.date | isoDate }}</lastmod></url>
 {%- endfor %}
