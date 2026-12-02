@@ -40,6 +40,7 @@
 
 ## Key pages
 - [Home](https://strat-up.in/): services, case studies, testimonials, FAQ and contact
+- [Aerospace Park Setup Guide](https://strat-up.in/aerospace-park-vendor-guide/): vendor categories, setup sequence, approvals checklist and popular vendors for factories in KIADB Aerospace Park, the Hardware Park at Bagalur and North Bengaluru
 - [FAQ](https://strat-up.in/#faq)
 - [About Vikash Choudhary](https://strat-up.in/#about)
 - [Blog](https://strat-up.in/blog/): practical guides on defence licensing, plant setup, fundraising and operations
