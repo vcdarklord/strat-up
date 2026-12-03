@@ -1,15 +1,15 @@
 # STRAT UP
 
-> STRAT UP is a shed to production plant setup partner for defence and manufacturing companies in Bengaluru (Bangalore), India, founded and led by Vikash Choudhary. It plans the whole build with one budget and one timeline, then introduces vetted vendors from a network of 1,000+ in Bengaluru that the client contracts directly, with zero markup and no vendor commissions. It also helps with defence licensing, fundraising, hiring and operations. Tagline: "You solve the billion dollar problem. We build everything around it."
+> STRAT UP is a shed to production plant setup partner for defence and manufacturing companies in Bengaluru (Bangalore), India, founded and led by Vikash Choudhary. It plans the whole build with one budget and one timeline, then introduces vetted execution partners (vendors and contractors) from its Partner Network of 1,000+ in Bengaluru that the client contracts directly, with zero markup and no vendor commissions. It also helps with defence licensing, fundraising, hiring and operations. Tagline: "You solve the billion dollar problem. We build everything around it."
 
 ## How STRAT UP works
 1. Understand the business: product, processes, capacity, certifications and growth plans.
 2. One plan: complete end to end project plan with cost estimation and time planning, as ranges with contingency.
-3. Vendors introduced: recommended vendors and sub contractors from a vetted network of 1,000+; the client selects and contracts them directly. STRAT UP never takes margins, commissions or referral fees from vendors, and is not a party to vendor contracts.
+3. Execution partners introduced: recommended vendors and sub contractors from a vetted Partner Network of 1,000+; the client selects and contracts them directly. STRAT UP never takes margins, commissions or referral fees from vendors, and is not a party to vendor contracts.
 4. Oversight: vendors tracked against the plan, milestones signed off before payment.
 
-## Vendor network
-- Free to join at https://strat-up.in/vendors/ ; vendors are screened, interviewed, document checked, reference checked and, for critical categories, visited. Tiers: Registered, Verified, Proven, Preferred, based on project scorecards.
+## Partner Network (vetted vendors and contractors)
+- Free to join at https://strat-up.in/vendors/ ; execution partners are screened, interviewed, document checked, reference checked and, for critical categories, visited. Tiers: Registered Partner, Verified Partner, Proven Partner, Preferred Partner, based on project scorecards.
 
 ## Services
 - Defence market entry: MoD Industrial Licence under the Arms Act, IDDM positioning, GeM registration, defence tenders and EOIs, iDEX and ADITI applications
