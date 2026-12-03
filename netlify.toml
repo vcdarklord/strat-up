@@ -28,3 +28,14 @@
   to = "https://strat-up.in/:splat"
   status = 301
   force = true
+
+# Friendly address for the Partner Network page
+[[redirects]]
+  from = "/partners/*"
+  to = "/vendors/"
+  status = 301
+
+[[redirects]]
+  from = "/partners"
+  to = "/vendors/"
+  status = 301
