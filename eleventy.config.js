@@ -1,6 +1,6 @@
 export default function (eleventyConfig) {
   // Existing hand built pages and assets are copied as they are
-  for (const p of ["index.html", "thanks.html", "robots.txt", "llms.txt", "og-image.png", "images", "brand", "admin"]) {
+  for (const p of ["index.html", "thanks.html", "robots.txt", "llms.txt", "share-card.png", "images", "brand", "admin"]) {
     eleventyConfig.addPassthroughCopy(p);
   }
 

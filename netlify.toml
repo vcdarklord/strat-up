@@ -39,3 +39,8 @@
   from = "/partners"
   to = "/vendors/"
   status = 301
+
+[[redirects]]
+  from = "/og-image.png"
+  to = "/share-card.png"
+  status = 301
