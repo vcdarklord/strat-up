@@ -141,6 +141,7 @@
 
   footer{padding:30px 0 100px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
   footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  .foot-legal{width:100%;font-size:.8rem}
 
   /* Sticky mobile call bar */
   .callbar{display:none}
@@ -255,13 +256,13 @@
   .faq p{color:var(--muted);margin-top:12px}
   .area{color:var(--muted);font-size:.95rem;margin-top:22px;max-width:860px}
   .navr{display:flex;align-items:center;gap:12px}
-  .menu{display:flex;align-items:center;gap:24px;font-weight:600}
+  .menu{display:flex;align-items:center;gap:22px;font-weight:600;white-space:nowrap}
   .menu a{color:#fff}.menu a:hover,.menu a.active{color:var(--orange)}
   .menu .m-home{display:none}
   .mt{display:none;align-items:center;justify-content:center;width:44px;height:44px;border-radius:10px;border:1.5px solid #374151;background:none;color:#fff;cursor:pointer}
   .mt svg{width:22px;height:22px}
   .mt .x{display:none}header.open .mt .x{display:block}header.open .mt .b{display:none}
-  @media (max-width:980px){.mt{display:inline-flex}.menu{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#0B1120;border-bottom:1px solid var(--line);padding:6px 20px 14px;box-shadow:0 18px 30px rgba(0,0,0,.4)}.menu .m-home{display:block}.menu a{padding:15px 2px;border-bottom:1px solid var(--line);font-size:1.05rem}.menu a:last-child{border-bottom:0}header.open .menu{display:flex}}
+  @media (max-width:1140px){.mt{display:inline-flex}.menu{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#0B1120;border-bottom:1px solid var(--line);padding:6px 20px 14px;box-shadow:0 18px 30px rgba(0,0,0,.4)}.menu .m-home{display:block}.menu a{padding:15px 2px;border-bottom:1px solid var(--line);font-size:1.05rem}.menu a:last-child{border-bottom:0}header.open .menu{display:flex}}
   .promise{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
   .promise div{background:rgba(255,122,26,.08);border:1px solid rgba(255,122,26,.35);border-radius:18px;padding:22px 24px}
   .promise b{display:block;color:#fff;font-size:1.1rem;margin-bottom:6px}
@@ -287,6 +288,7 @@
     <nav class="menu" id="menu" aria-label="Main menu">
       <a href="/" class="m-home">Home</a>
       <a href="/#how">How we work</a>
+      <a href="/about/">About us</a>
       <a href="/aerospace-park-vendor-guide/">Aerospace Park Guide</a>
       <a href="/playbook/">Playbook</a>
       <a href="/vendors/">Become a Partner</a>
@@ -507,6 +509,7 @@
           <div><b>Governance</b>Companies Act 2013, IP, investor relations</div>
         </div>
         <a class="li-btn" href="https://www.linkedin.com/in/vikash-kc/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5z"/></svg>Connect on LinkedIn</a>
+        <a class="li-btn" href="/about/" style="margin-left:18px">Read our story →</a>
       </div>
     </div>
   </section>
@@ -606,12 +609,14 @@
   <div class="wrap">
     <span>© <span id="yr"></span> STRAT UP. All rights reserved.</span>
     <a class="foot-li" href="https://www.linkedin.com/company/strat-up-in/" target="_blank" rel="noopener" data-track="linkedin_company"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5z"/></svg>Follow STRAT UP on LinkedIn</a>
+    <a class="foot-li" href="/about/">About us</a>
     <a class="foot-li" href="/playbook/">Playbook</a>
     <a class="foot-li" href="/aerospace-park-vendor-guide/">Aerospace Park vendor guide</a>
     <a class="foot-li" href="/vendors/">Become a Partner</a>
     <a class="foot-li" href="/privacy/">Privacy</a>
     <a class="foot-li" href="https://www.instagram.com/strat_up_in/" target="_blank" rel="noopener" data-track="instagram"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram</a>
     <span>Operating partner for defence and manufacturing ventures.</span>
+    <span class="foot-legal">STRAT UP is the trade name of a proprietorship firm owned by Vikash Choudhary, Bengaluru, Karnataka.</span>
   </div>
 </footer>
 
