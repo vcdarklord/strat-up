@@ -6,6 +6,18 @@
 <title>Thank you | STRAT UP</title>
 <meta name="author" content="Dell-13">
 <meta name="robots" content="noindex">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PDJNSJB9');</script>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-93KDJ32LKW"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-93KDJ32LKW');</script>
+<script>
+/* Count each enquiry once, even if this page is refreshed */
+(function(){var k='su_lead_sent';try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}
+var src='direct';try{src=sessionStorage.getItem('su_src')||localStorage.getItem('su_src')||'direct';}catch(e){}
+gtag('event','generate_lead',{form_name:'enquiry',lead_source:src});
+dataLayer.push({event:'generate_lead_form',form_name:'enquiry',lead_source:src});})();
+</script>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   body{margin:0;min-height:100vh;display:grid;place-items:center;background:#090D16;color:#E5E7EB;font-family:Montserrat,system-ui,sans-serif;text-align:center;padding:24px}
@@ -16,10 +28,11 @@
 </style>
 </head>
 <body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PDJNSJB9" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <main>
     <h1>Got it. Thank you.</h1>
-    <p>A STRAT UP partner will call you back within one working day. Need us sooner? Call or WhatsApp now.</p>
-    <a href="tel:+918239585497">Call +91 82395 85497</a>
+    <p>We will call you back within one working day. Need us sooner? Call or WhatsApp now.</p>
+    <a href="tel:+918239585497" onclick="gtag('event','lead_click',{lead_method:'call_thanks',lead_source:'thanks'})">Call +91 82395 85497</a>
     <a class="alt" href="/">Back to site</a>
   </main>
 </body>

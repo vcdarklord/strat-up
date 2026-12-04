@@ -638,7 +638,9 @@
 
   /* Source tracking: print strat-up.in/?src=card on the visiting card QR code */
   window.dataLayer = window.dataLayer || [];
-  const src = (new URLSearchParams(location.search).get('src') || 'direct').replace(/[^a-z0-9_]/gi,'').slice(0,30) || 'direct';
+  const urlSrc = (new URLSearchParams(location.search).get('src') || '').replace(/[^a-z0-9_]/gi,'').slice(0,30);
+  let src = urlSrc || 'direct';
+  try { if (urlSrc) sessionStorage.setItem('su_src', urlSrc); else src = sessionStorage.getItem('su_src') || 'direct'; } catch (e) {}
   document.getElementById('src-field').value = src;
 
   if (window.BOOKING_URL) document.querySelectorAll('.js-book').forEach(a => a.href = window.BOOKING_URL);
