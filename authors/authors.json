@@ -1,8 +1,8 @@
 {
   "layout": "author.njk",
-  "permalink": "/blog/authors/{{ page.fileSlug }}/",
+  "permalink": "/playbook/authors/{{ page.fileSlug }}/",
   "eleventyComputed": {
     "title": "{{ name }}",
-    "description": "Articles by {{ name }}, {{ role }}, on the STRAT UP blog."
+    "description": "Articles by {{ name }}, {{ role }}, in the STRAT UP Playbook."
   }
 }

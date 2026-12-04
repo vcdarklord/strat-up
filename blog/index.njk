@@ -1,19 +1,29 @@
 ---
 layout: base.njk
-title: Blog
-metaTitle: Insights on defence, manufacturing and building companies
-description: Practical guides from STRAT UP on defence licensing, plant setup, fundraising, operations and building defence and manufacturing companies in India.
-permalink: /blog/
+title: Playbook
+metaTitle: "STRAT UP Playbook: plant setup, defence and manufacturing guides"
+description: "The STRAT UP Playbook. Practical guides on shed to production plant setup, execution partners, approvals, defence licensing and operations in Bengaluru, written by people who have done the work."
+permalink: /playbook/
 ---
 <div class="wrap">
   <div class="page-head">
-    <span class="tag">STRAT UP Blog</span>
+    <span class="tag">STRAT UP Playbook</span>
     <h1>Notes from the shop floor.</h1>
-    <p>Practical guides on defence licensing, plant setup, fundraising and operations, written by people who have done the work.</p>
+    <p>Practical guides on plant setup, execution partners, approvals and operations, written by people who have done the work.</p>
   </div>
-  {% if collections.posts.length %}
-  <div class="posts">{% for post in collections.posts %}{% include "card.njk" %}{% endfor %}</div>
-  {% else %}
-  <div class="empty">First articles coming soon. Meanwhile, <a href="/#enquiry" style="color:var(--orange);font-weight:600">bring us your toughest problem</a>.</div>
+  <div class="posts">
+    <a class="post-card" href="/aerospace-park-vendor-guide/">
+      <div class="thumb feat"><span>Aerospace Park<br>Setup Guide</span></div>
+      <div class="body">
+        <span class="tag" style="align-self:flex-start">Start here</span>
+        <h2>Setting up a plant near the KIADB Aerospace Park</h2>
+        <p>The build sequence, 26 categories of vendors, approvals and a checklist for owners who already have land or a leased shed in North Bengaluru.</p>
+        <div class="meta" style="margin-top:auto"><span>STRAT UP</span><span>Guide</span></div>
+      </div>
+    </a>
+    {% for post in collections.posts %}{% include "card.njk" %}{% endfor %}
+  </div>
+  {% if not collections.posts.length %}
+  <div class="empty">More playbook articles are on the way. Meanwhile, <a href="/#enquiry" style="color:var(--orange);font-weight:600">bring us your toughest problem</a>.</div>
   {% endif %}
 </div>

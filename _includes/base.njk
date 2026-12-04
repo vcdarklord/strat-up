@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/brand/strat-up-icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/brand/strat-up-icon.png">
-<link rel="alternate" type="application/rss+xml" title="STRAT UP blog" href="/blog/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="STRAT UP Playbook" href="/playbook/feed.xml">
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PDJNSJB9');</script>
 <!-- Google Analytics 4 -->
@@ -35,13 +35,17 @@
 <header>
   <div class="wrap nav">
     <a href="/" class="logo" aria-label="STRAT UP home"><img src="/brand/strat-up-mark-on-dark.svg" alt="" width="38" height="38"><span class="brand">STRAT <span>UP</span></span></a>
-    <nav class="navlinks">
-      <a href="/" class="hide-sm">Home</a>
-      <a href="/aerospace-park-vendor-guide/" class="hide-sm {% if 'vendor-guide' in page.url %}active{% endif %}">Guide</a>
-      <a href="/blog/" class="{% if '/blog/' in page.url %}active{% endif %}">Blog</a>
-      <a href="/vendors/" class="hide-sm {% if '/vendors/' in page.url %}active{% endif %}">Partners</a>
-      <a href="tel:+918239585497" class="btn" data-track="call_blog">Call us</a>
+    <nav class="menu" id="menu" aria-label="Main menu">
+      <a href="/" class="m-home">Home</a>
+      <a href="/#how">How we work</a>
+      <a href="/aerospace-park-vendor-guide/"{% if 'vendor-guide' in page.url %} class="active"{% endif %}>Aerospace Park Guide</a>
+      <a href="/playbook/"{% if '/playbook/' in page.url %} class="active"{% endif %}>Playbook</a>
+      <a href="/vendors/"{% if '/vendors/' in page.url %} class="active"{% endif %}>Become a Partner</a>
     </nav>
+    <div class="navr">
+      <a href="tel:+918239585497" class="btn" data-track="call_header">Call us</a>
+      <button class="mt" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><svg class="b" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
   </div>
 </header>
 <main>
@@ -50,11 +54,15 @@
 <footer>
   <div class="wrap">
     <span>© <script>document.currentScript.replaceWith(new Date().getFullYear())</script> STRAT UP. Bring us your toughest problem.</span>
-    <span><a href="/">strat-up.in</a> · <a href="https://www.linkedin.com/company/strat-up-in/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.instagram.com/strat_up_in/" target="_blank" rel="noopener">Instagram</a> · <a href="/vendors/">Partner Network</a> · <a href="/privacy/">Privacy</a></span>
+    <span><a href="/">strat-up.in</a> · <a href="https://www.linkedin.com/company/strat-up-in/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.instagram.com/strat_up_in/" target="_blank" rel="noopener">Instagram</a> · <a href="/playbook/">Playbook</a> · <a href="/vendors/">Become a Partner</a> · <a href="/privacy/">Privacy</a></span>
   </div>
 </footer>
 <script>
 document.querySelectorAll('[data-track]').forEach(function(el){el.addEventListener('click',function(){window.dataLayer=window.dataLayer||[];dataLayer.push({event:'lead_click',lead_method:el.dataset.track,lead_source:'blog'});if(window.gtag)gtag('event','lead_click',{lead_method:el.dataset.track,lead_source:'blog'});});});
+</script>
+<script>
+(function(){var h=document.querySelector('header'),b=h&&h.querySelector('.mt');if(!b)return;function s(o){h.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');}
+b.addEventListener('click',function(){s(!h.classList.contains('open'))});h.querySelectorAll('.menu a').forEach(function(l){l.addEventListener('click',function(){s(false)})});document.addEventListener('keydown',function(e){if(e.key==='Escape')s(false)});})();
 </script>
 </body>
 </html>
