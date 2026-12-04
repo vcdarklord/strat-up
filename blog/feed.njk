@@ -1,10 +1,10 @@
 ---
-permalink: /blog/feed.xml
+permalink: /playbook/feed.xml
 eleventyExcludeFromCollections: true
 ---
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel>
-<title>STRAT UP Blog</title><link>https://strat-up.in/blog/</link>
+<title>STRAT UP Playbook</title><link>https://strat-up.in/playbook/</link>
 <description>Practical guides on defence licensing, plant setup, fundraising and operations.</description>
 {%- for post in collections.posts %}
 <item><title>{{ post.data.title }}</title><link>https://strat-up.in{{ post.url }}</link><guid>https://strat-up.in{{ post.url }}</guid><pubDate>{{ post.date.toUTCString() }}</pubDate><description>{{ post.data.description }}</description></item>

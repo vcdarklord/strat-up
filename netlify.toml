@@ -31,6 +31,16 @@
 
 # Friendly address for the Partner Network page
 [[redirects]]
+  from = "/blog/*"
+  to = "/playbook/:splat"
+  status = 301
+
+[[redirects]]
+  from = "/blog"
+  to = "/playbook/"
+  status = 301
+
+[[redirects]]
   from = "/partners/*"
   to = "/vendors/"
   status = 301
