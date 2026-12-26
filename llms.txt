@@ -1,6 +1,6 @@
 # STRAT UP
 
-> STRAT UP is a Bengaluru (Bangalore) based plant setup and execution partner for defence and manufacturing companies, working across India. It takes companies from a bare shed or plot to running production with one plan, one budget and one timeline, introduces vetted execution partners from its network of 1,000+ that clients contract directly (zero markup, no vendor commissions), and provides Capex and Project PMO, an MSME Growth Programme and defence market entry support. Founder: Vikash Choudhary. Phone and WhatsApp: +91 97833 85497. Email: vikash@strat-up.in.
+> STRAT UP is a Bengaluru (Bangalore) based plant setup and execution partner for defence and manufacturing companies, working across India. It takes companies from a bare shed or plot to running production with one plan, one budget and one timeline, introduces vetted execution partners from its network of 1,000+ that clients contract directly (zero markup, no vendor commissions), and provides Capex and Project PMO, an MSME Growth Programme and defence market entry support. Founder: Vikash Choudhary. Phone and WhatsApp: +91 97833 85497. Email: team@strat-up.in.
 
 Key facts:
 - Based in North Bengaluru, Karnataka, near the KIADB Aerospace Park. Serves Bengaluru (Devanahalli, Yelahanka, Hoskote, Doddaballapur, Tumakuru, Peenya, Electronic City, Hosur) and manufacturers across India, including the Uttar Pradesh and Tamil Nadu Defence Industrial Corridors.
@@ -47,7 +47,7 @@ Key facts:
 
 - [About](https://strat-up.in/about/): story, principles, founder profile and company details
 - [Founder: Vikash Choudhary](https://strat-up.in/playbook/authors/vikash-choudhary/): mechanical engineer (BML Munjal University), started in World Class Manufacturing at CNH Industrial, Kaizen Excellence Award 2021; LinkedIn https://www.linkedin.com/in/vikash-kc/
-- [Contact and FAQ](https://strat-up.in/#faq): phone and WhatsApp +91 97833 85497, vikash@strat-up.in
+- [Contact and FAQ](https://strat-up.in/#faq): phone and WhatsApp +91 97833 85497, team@strat-up.in
 
 ## Join
 
@@ -60,3 +60,4 @@ Key facts:
 - [Full text for AI assistants](https://strat-up.in/llms-full.txt)
 - [LinkedIn](https://www.linkedin.com/company/strat-up-in/)
 - [Instagram](https://www.instagram.com/strat_up_in/)
+- [Crunchbase](https://www.crunchbase.com/organization/strat-up-04a0)
