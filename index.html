@@ -579,7 +579,8 @@
         <div class="row">
           <label>Phone<input name="phone" type="tel" required autocomplete="tel" inputmode="tel" pattern="[0-9+ ]{10,15}" title="10 to 15 digits"></label>
           <label>Where are you stuck?
-            <select name="area">
+            <select name="area" required>
+              <option value="" disabled selected>Choose one</option>
               <option>Defence licensing and tenders</option>
               <option>Plant or facility setup</option>
               <option>Fundraising and governance</option>
