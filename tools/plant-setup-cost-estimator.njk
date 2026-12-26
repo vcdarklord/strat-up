@@ -106,7 +106,7 @@ faqs:
     $('ce-lo').textContent=inr(lo);$('ce-hi').textContent=inr(hi);
     $('ce-big').textContent=inr(lo)+' to '+inr(hi);
     $('ce-psf').textContent='About Rs '+Math.round(lo/T).toLocaleString('en-IN')+' to '+Math.round(hi/T).toLocaleString('en-IN')+' per sq ft of built area ('+T.toLocaleString('en-IN')+' sq ft).';
-    $('ce-rent').innerHTML=rt==='lease'?'<h2>Plus rent</h2><ul><li>Monthly rent: about '+inr(T*18)+' to '+inr(T*32)+' (Rs 18 to 32 per sq ft per month, Grade B to Grade A).</li><li>Security deposit: commonly 3 to 6 months of rent, about '+inr(T*18*3)+' to '+inr(T*32*6)+'.</li><li>Escalation: usually about 5 percent a year.</li></ul>':'<h3>Plus land</h3><ul><li>Land is not included. KIADB and SIPCOT allotment prices vary by area and year, so ask the agency or check the latest allotment notification.</li></ul>';
+    $('ce-rent').innerHTML=rt==='lease'?'<h2>Plus rent</h2><ul><li>Monthly rent: about '+inr(T*18)+' to '+inr(T*32)+' (Rs 18 to 32 per sq ft per month, Grade B to Grade A).</li><li>Security deposit: commonly 3 to 6 months of rent, about '+inr(T*18*3)+' to '+inr(T*32*6)+'.</li><li>Escalation: usually about 5 percent a year.</li></ul>':'<h2>Plus land</h2><ul><li>Land is not included. KIADB and SIPCOT allotment prices vary by area and year, so ask the agency or check the latest allotment notification.</li></ul>';
   }
   ['rt','ar','ty','cl','kv','dg','of'].forEach(function(i){$(i).addEventListener('input',run);$(i).addEventListener('change',run)});
   run();
