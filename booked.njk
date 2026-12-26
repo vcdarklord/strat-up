@@ -1,0 +1,23 @@
+---
+layout: base.njk
+title: Call booked
+description: Your discovery call with STRAT UP is booked.
+permalink: /booked/
+eleventyExcludeFromCollections: true
+noindex: true
+---
+<div class="narrow" style="padding:90px 0;text-align:center">
+  <span class="tag">Call booked</span>
+  <h1 style="font-size:clamp(2rem,5vw,2.8rem);margin:16px 0 12px">Your call is booked.</h1>
+  <p style="color:var(--muted)">A calendar invite with the Google Meet link is on its way to your email. To help us prepare, send a few lines about your site, product and timeline to <a href="mailto:team@strat-up.in" style="color:var(--orange)">team@strat-up.in</a> or on WhatsApp.</p>
+  <p style="margin-top:22px"><a class="btn" href="https://wa.me/919783385497?text=Hi%20STRAT%20UP%2C%20I%20just%20booked%20a%20call.%20About%20my%20project%3A%20" data-track="whatsapp_booked" target="_blank" rel="noopener">Share project details on WhatsApp</a></p>
+  <p style="margin-top:22px">While you wait, try the <a href="/tools/plant-setup-cost-estimator/" style="color:var(--orange)">plant setup cost estimator</a> or the <a href="/tools/factory-setup-timeline/" style="color:var(--orange)">timeline planner</a>.</p>
+</div>
+<script>
+/* Count each booking once, even if this page is refreshed */
+(function(){var k='su_booking_sent';try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}
+var src='booking';try{src=sessionStorage.getItem('su_src')||localStorage.getItem('su_src')||'booking';}catch(e){}
+window.dataLayer=window.dataLayer||[];
+if(window.gtag)gtag('event','generate_lead',{form_name:'booking',lead_source:src});
+dataLayer.push({event:'generate_lead_form',form_name:'booking',lead_source:src});})();
+</script>
