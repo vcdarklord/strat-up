@@ -1,0 +1,109 @@
+---
+layout: base.njk
+title: Defence licence checker
+metaTitle: "Do I need a defence industrial licence in India? Free IDR Act and Arms Act checker"
+description: "Free defence licence checker for India. Answer a few questions to see whether your product likely needs an industrial licence under the IDR Act or the Arms Act, or none at all, plus FDI, export and vendor registration next steps."
+permalink: /tools/defence-licence-checker/
+parent: tools
+schema:
+  "@context": "https://schema.org"
+  "@type": WebApplication
+  name: Defence licence checker
+  url: "https://strat-up.in/tools/defence-licence-checker/"
+  applicationCategory: BusinessApplication
+  operatingSystem: Any
+  isAccessibleForFree: true
+  offers: { "@type": Offer, price: "0", priceCurrency: INR }
+  description: "Guides Indian manufacturers through whether a defence product is likely to need an industrial licence under the Industries (Development and Regulation) Act or the Arms Act, and the related FDI, export authorisation and vendor registration steps."
+  publisher: { "@type": ProfessionalService, "@id": "https://strat-up.in/#business", name: STRAT UP, url: "https://strat-up.in/" }
+faqs:
+  - q: "Do parts and components for defence equipment need an industrial licence?"
+    a: "Generally no. Parts, components, sub assemblies and raw materials do not need a licence merely because they are used in defence equipment, unless they are specifically named in the current DPIIT list of defence items requiring an industrial licence. They usually need vendor approvals and quality clearance from the buyer instead."
+  - q: "What is the difference between the IDR Act and the Arms Act licence?"
+    a: "Defence platforms and systems such as armoured vehicles, military aircraft, warships and specified defence electronics are licensed under the Industries (Development and Regulation) Act, 1951. Small arms, ammunition and related items are licensed under the Arms Act, 1959 and the Arms Rules, 2016. Both are applied for through the National Single Window System and processed by DPIIT with Ministry of Defence and Ministry of Home Affairs inputs."
+  - q: "How much foreign investment is allowed in a defence company?"
+    a: "Under the current FDI policy, foreign investment in defence is allowed up to 74 percent through the automatic route and above 74 percent through the government route where it is likely to bring access to modern technology. Foreign investment is subject to security clearance and defence specific conditions."
+  - q: "Do I need permission to export defence items?"
+    a: "Items on India's SCOMET list need an export authorisation. For Category 6, the Munitions List, the authorisation is issued by the Department of Defence Production in the Ministry of Defence; other SCOMET categories are handled by DGFT."
+---
+<div class="wrap ab">
+  <div class="page-head">
+    <span class="tag">Free tool · Defence entry</span>
+    <h1>Do you need a defence industrial licence?</h1>
+    <p>Most companies entering defence do not need one. Answer four questions to see where your product likely sits, and what you need instead. Nothing you enter leaves your browser.</p>
+  </div>
+
+  <div class="tool" id="lc">
+    <form class="tool-in" onsubmit="return false">
+      <fieldset class="f"><legend>1. What will you make?</legend>
+        <label class="opt"><input type="radio" name="p" value="arms"> Small arms, ammunition or their specified parts and propellants</label>
+        <label class="opt"><input type="radio" name="p" value="idr"> A defence platform or system: armoured or combat vehicle, military aircraft, helicopter or drone, warship, missile, or specified defence electronics</label>
+        <label class="opt"><input type="radio" name="p" value="part" checked> Parts, components, sub assemblies, castings, forgings, PCBs, raw materials or tooling for defence buyers</label>
+        <label class="opt"><input type="radio" name="p" value="non"> Non lethal or general stores: clothing, shelters, vehicles for general use, software, services</label>
+      </fieldset>
+      <fieldset class="f"><legend>2. Who will buy it?</legend>
+        <label class="opt"><input type="radio" name="b" value="mod" checked> Ministry of Defence, armed forces or DPSUs directly</label>
+        <label class="opt"><input type="radio" name="b" value="pvt"> Private defence companies and OEMs (as a supplier)</label>
+        <label class="opt"><input type="radio" name="b" value="exp"> Export customers</label>
+      </fieldset>
+      <fieldset class="f"><legend>3. Foreign investment in your company</legend>
+        <label class="opt"><input type="radio" name="f" value="none" checked> None, fully Indian owned</label>
+        <label class="opt"><input type="radio" name="f" value="u74"> Up to 74 percent</label>
+        <label class="opt"><input type="radio" name="f" value="o74"> Above 74 percent</label>
+      </fieldset>
+      <fieldset class="f"><legend>4. Is the design yours?</legend>
+        <label class="opt"><input type="radio" name="d" value="own" checked> Designed and developed in India by us or an Indian partner</label>
+        <label class="opt"><input type="radio" name="d" value="tot"> Made under licence or transfer of technology from a foreign company</label>
+      </fieldset>
+    </form>
+
+    <div class="tool-out" aria-live="polite">
+      <div class="verdict"><b id="lc-v"></b><span class="sub" id="lc-vn" style="display:block;margin:4px 0 0"></span></div>
+      <h3>What you will likely need</h3>
+      <ol id="lc-steps"></ol>
+      <h3>Worth knowing</h3>
+      <ul id="lc-notes"></ul>
+      <p class="note">Orientation only, not legal advice. Licensing lists and policies change, so always confirm the current DPIIT notification and Ministry of Defence guidelines for your exact product before you apply.</p>
+      <div class="tool-cta"><a class="btn" href="/?src=tool_licence#enquiry" data-track="tool_licence_enquiry">Check my product with STRAT UP</a><a class="btn ghost" href="/defence-entry/" data-track="tool_licence_service">Defence entry support</a></div>
+    </div>
+  </div>
+
+  <section class="ab-sec">
+    <h2>How to read the result</h2>
+    <p>India licenses a defined list of defence items, not the whole defence supply chain. Platforms and systems fall under the Industries (Development and Regulation) Act, 1951, and small arms and ammunition under the Arms Act, 1959 and the Arms Rules, 2016. Applications are made through the National Single Window System and processed by DPIIT with inputs from the Ministry of Defence and the Ministry of Home Affairs, including security clearance.</p>
+    <p>For most MSMEs and startups the real work is elsewhere: vendor registration with buyers, quality systems, test evidence, indigenous content and a plant that passes inspection. Read the full guide on <a href="/playbook/defence-industrial-licence-india/" style="color:var(--orange)">defence industrial licences in India</a>, the <a href="/playbook/msme-diversification-defence/" style="color:var(--orange)">MSME guide to entering defence</a>, or look up terms in the <a href="/glossary/" style="color:var(--orange)">glossary</a>.</p>
+  </section>
+
+  {% include "faq.njk" %}
+</div>
+<script>
+(function(){
+  var f=document.querySelector('#lc form'),$=function(i){return document.getElementById(i)};
+  function v(n){var x=f.querySelector('input[name='+n+']:checked');return x?x.value:''}
+  function run(){
+    var p=v('p'),b=v('b'),fi=v('f'),d=v('d'),s=[],n=[],t,tn;
+    if(p==='arms'){t='Likely needs an Arms Act licence';tn='Small arms, ammunition and related items are licensed under the Arms Act, 1959 and the Arms Rules, 2016.';
+      s.push('Confirm your item against the current list and the Arms Rules, 2016.','Apply on the National Single Window System; DPIIT processes it with Ministry of Home Affairs and Ministry of Defence inputs, including security clearance.','Plan the facility to the security and storage norms that come with the licence; the plant should be set up within the period allowed (currently seven years).');}
+    else if(p==='idr'){t='Likely needs an industrial licence under the IDR Act';tn='Defence platforms and systems on the DPIIT list need an industrial licence under the Industries (Development and Regulation) Act, 1951.';
+      s.push('Match your product to the current DPIIT list of defence items requiring an industrial licence.','Apply on the National Single Window System with your security and quality plans; DPIIT processes it with Ministry of Defence and Ministry of Home Affairs inputs.','Plan production start within the licence validity (currently 15 years, extendable up to 18).');}
+    else if(p==='part'){t='Likely no licence needed';tn='Parts, components and raw materials generally do not need an industrial licence unless they are specifically named on the DPIIT list. Check the list for your exact item.';
+      s.push('Confirm your part is not specifically listed in the current DPIIT notification.');}
+    else{t='No defence licence expected';tn='Non lethal and general stores are normally bought like any other government purchase, without a defence industrial licence.';
+      s.push('Register on GeM if you will sell to government buyers.');}
+    if(b==='mod'){s.push('Register as a vendor with the buying DPSU, service HQ or ordnance unit, and track tenders, EOIs and RFPs on the Central Public Procurement Portal and GeM.','Check SRIJAN for imported items that buyers want indigenised.','Prepare for quality assurance by DGQA or DGAQA (aeronautical items), and CEMILAC airworthiness where airborne items are involved.');}
+    if(b==='pvt'){s.push('Get on the approved vendor list of each OEM: expect a capability audit, quality system review and first article inspection.','Build the quality base buyers expect, such as ISO 9001 and AS9100 for aerospace work.');}
+    if(b==='exp'){s.push('Check the SCOMET list: Category 6 (Munitions List) needs an export authorisation from the Department of Defence Production; other categories go to DGFT.','Register on the Department of Defence Production export portal and plan end user certificates with each customer.');}
+    if(fi==='u74')n.push('Foreign investment up to 74 percent is allowed through the automatic route, with security clearance and defence specific conditions.');
+    if(fi==='o74')n.push('Foreign investment above 74 percent needs government approval and is considered where it is likely to bring access to modern technology.');
+    if(fi==='none')n.push('A fully Indian owned company keeps every procurement route open, including categories reserved for Indian vendors.');
+    if(d==='own')n.push('Indian design helps you compete in the IDDM category, the highest preference under DAP 2020, which needs at least 50 percent indigenous content.');
+    else n.push('Licensed or transfer of technology production usually lands in lower DAP categories than IDDM. Plan an indigenisation roadmap to move up.');
+    n.push('iDEX, ADITI and the DRDO Technology Development Fund support startups and MSMEs developing defence technology.');
+    $('lc-v').textContent=t;$('lc-vn').textContent=tn;
+    $('lc-steps').innerHTML=s.map(function(x){return '<li>'+x+'</li>'}).join('');
+    $('lc-notes').innerHTML=n.map(function(x){return '<li>'+x+'</li>'}).join('');
+  }
+  f.addEventListener('change',run);run();
+  var sent=false;f.addEventListener('change',function(){if(sent)return;sent=true;window.dataLayer=window.dataLayer||[];dataLayer.push({event:'tool_use',tool_name:'licence'});if(window.gtag)gtag('event','tool_use',{tool_name:'licence'})});
+})();
+</script>

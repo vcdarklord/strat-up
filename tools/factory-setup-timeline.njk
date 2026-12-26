@@ -1,0 +1,126 @@
+---
+layout: base.njk
+title: Factory setup timeline planner
+metaTitle: "Factory setup timeline planner: how long to production for your plant (free tool)"
+description: "Free factory setup timeline planner for India. Choose your site, product complexity, power load and machine sourcing to get a phase by phase plan and a realistic range for when production can start."
+permalink: /tools/factory-setup-timeline/
+parent: tools
+schema:
+  "@context": "https://schema.org"
+  "@type": WebApplication
+  name: Factory setup timeline planner
+  url: "https://strat-up.in/tools/factory-setup-timeline/"
+  applicationCategory: BusinessApplication
+  operatingSystem: Any
+  isAccessibleForFree: true
+  offers: { "@type": Offer, price: "0", priceCurrency: INR }
+  description: "Estimates a phase by phase timeline from site handover to production for a new factory in India, based on the starting site, product complexity, power load and machine sourcing."
+  publisher: { "@type": ProfessionalService, "@id": "https://strat-up.in/#business", name: STRAT UP, url: "https://strat-up.in/" }
+faqs:
+  - q: "How accurate is this timeline planner?"
+    a: "It gives an indicative range built from typical durations seen on Indian factory projects, including a 50,000+ sq. ft. defence facility STRAT UP took from bare shed to production in under 10 months. Your real timeline depends on the site, approvals, vendor capacity and how quickly decisions are made, so treat the result as a planning starting point."
+  - q: "What is usually on the critical path of a factory setup?"
+    a: "Most often one of three things: the site works (civil, structure and utilities), the power connection and transformer, or long lead machines, especially imported ones. The planner tells you which of the three drives your end date."
+  - q: "Can approvals delay production?"
+    a: "Yes, if they are started late. Building plan approval on a greenfield plot, pollution consents, fire NOC and the factory licence should be applied for in parallel with design and construction, not after. Started on day one, they rarely become the bottleneck."
+---
+<div class="wrap ab">
+  <div class="page-head">
+    <span class="tag">Free tool · Plant setup</span>
+    <h1>Factory setup timeline planner</h1>
+    <p>Answer five questions and see a phase by phase plan, what sits on your critical path, and a realistic range for when production can start. Nothing you enter leaves your browser.</p>
+  </div>
+
+  <div class="tool" id="tl">
+    <form class="tool-in" onsubmit="return false">
+      <div class="f"><label for="site">1. Where are you starting from?</label>
+        <select id="site">
+          <option value="ready">Leased shed, already built with basic services</option>
+          <option value="bare" selected>Leased bare shell shed, needs full fit out</option>
+          <option value="green">Greenfield industrial plot (for example KIADB, SIPCOT, UPEIDA)</option>
+        </select></div>
+      <div class="f"><label for="cx">2. What kind of production?</label>
+        <select id="cx">
+          <option value="light">Light assembly, packaging or electronics assembly</option>
+          <option value="medium" selected>Machining, fabrication or general engineering</option>
+          <option value="heavy">Heavy engineering with cranes, pits or heavy foundations</option>
+          <option value="clean">Cleanroom, aerospace or defence grade facility</option>
+        </select></div>
+      <div class="f"><label for="pw">3. Connected power load</label>
+        <select id="pw">
+          <option value="lt">Small, up to about 100 kVA</option>
+          <option value="ht" selected>Medium, about 100 to 500 kVA (HT connection)</option>
+          <option value="ss">Large, above 500 kVA (own substation)</option>
+        </select></div>
+      <div class="f"><label for="mc">4. Key machines</label>
+        <select id="mc">
+          <option value="dom" selected>Mostly sourced in India</option>
+          <option value="imp">Some critical machines imported</option>
+        </select></div>
+      <div class="f"><label for="st">5. Planned start (site handover or plot allotment)</label>
+        <input type="month" id="st"></div>
+      <p class="hint">Ranges assume decisions are made on time and approvals are started in parallel from the first month.</p>
+    </form>
+
+    <div class="tool-out" aria-live="polite">
+      <div class="sub" style="margin:0">Production ready in</div>
+      <div class="big" id="tl-big">6 to 10 months</div>
+      <div class="sub" id="tl-dates"></div>
+      <div class="gantt" id="tl-gantt"></div>
+      <div class="verdict"><b id="tl-cp">Critical path: site works</b><span class="sub" id="tl-cpn" style="display:block;margin:4px 0 0"></span></div>
+      <h3>How to pull the date in</h3>
+      <ul id="tl-tips"></ul>
+      <p class="note">Indicative planning ranges, not a commitment. Light bars show the best case, solid bars the cautious case.</p>
+      <div class="tool-cta"><a class="btn" href="/?src=tool_timeline#enquiry" data-track="tool_timeline_enquiry">Get a plan for your site</a><a class="btn ghost" href="https://wa.me/919783385497?text=Hi%20STRAT%20UP%2C%20I%20used%20the%20timeline%20planner%20and%20would%20like%20to%20discuss%20my%20plant." target="_blank" rel="noopener" data-track="tool_timeline_whatsapp">WhatsApp</a></div>
+    </div>
+  </div>
+
+  <section class="ab-sec">
+    <h2>How the planner works</h2>
+    <p>It models the six workstreams of a typical Indian factory project and runs them in parallel the way a good plan would: planning and layout, partner selection and long lead orders, site works (civil, structure, utilities and fire), the power connection, machine delivery and installation, and finally commissioning, trials and operating approvals such as Consent to Operate and the factory licence.</p>
+    <p>Durations come from typical Indian projects and from STRAT UP's own delivery, where a 50,000+ sq. ft. defence facility went from a bare leased shed to production in under 10 months. For the full picture read <a href="/playbook/factory-setup-timeline-bengaluru/" style="color:var(--orange)">how long it takes to set up a factory in Bengaluru</a>, or estimate the budget with the <a href="/tools/plant-setup-cost-estimator/" style="color:var(--orange)">plant setup cost estimator</a>.</p>
+  </section>
+
+  {% include "faq.njk" %}
+</div>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var st=$('st'),d=new Date();st.value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+  var SITE={ready:[8,15],bare:[17,30],green:[46,76]},CX={light:.8,medium:1,heavy:1.25,clean:1.4},
+      PW={lt:[4,8],ht:[16,30],ss:[26,44]},MC={dom:[10,16],imp:[20,32]},
+      INST={light:[2,4],medium:[3,6],heavy:[5,9],clean:[5,9]},COM={light:[4,7],medium:[5,9],heavy:[6,10],clean:[7,12]};
+  function plan(i){ // i=0 best case, 1 cautious
+    var s=$('site').value,c=$('cx').value,p=$('pw').value,m=$('mc').value,ph=[];
+    var pl=[3,6][i]+(c==='clean'?[1,2][i]:0);
+    ph.push(['Plan, layout and budget',0,pl]);
+    var ps=pl*0.6,pd=[3,6][i];ph.push(['Partners and long lead orders',ps,pd]);
+    var ss=ps+2,sd=SITE[s][i]*CX[c];ph.push([s==='green'?'Building approval and construction':'Site works and utilities',ss,sd]);
+    var pws=ps,pwd=PW[p][i];ph.push(['Power connection',pws,pwd]);
+    var ma=ps+2+MC[m][i],ins=Math.max(ss+sd*0.8,ma),insd=INST[c][i];ph.push(['Machines: delivery and install',ps+2,ins+insd-(ps+2)]);
+    var cs=Math.max(ins+insd,pws+pwd,ss+sd),cd=COM[c][i];ph.push(['Commissioning, trials and CTO',cs,cd]);
+    var drv=[['site works',ss+sd],['power connection',pws+pwd],['machine delivery',ins+insd]].sort(function(a,b){return b[1]-a[1]})[0][0];
+    return {ph:ph,end:cs+cd,drv:drv};
+  }
+  function mo(w){return Math.max(1,Math.round(w/4.345))}
+  function fmt(base,w){var x=new Date(base.getFullYear(),base.getMonth(),1);x.setDate(x.getDate()+Math.round(w*7));return x.toLocaleDateString('en-IN',{month:'short',year:'numeric'})}
+  function run(){
+    var a=plan(0),b=plan(1),lo=mo(a.end),hi=mo(b.end);if(hi<=lo)hi=lo+1;
+    $('tl-big').textContent=lo+' to '+hi+' months';
+    var v=(st.value||'').split('-'),base=v.length===2?new Date(+v[0],+v[1]-1,1):new Date();
+    $('tl-dates').textContent='Roughly '+fmt(base,a.end)+' to '+fmt(base,b.end)+' from your planned start.';
+    var g='',tot=b.end;
+    b.ph.forEach(function(r,k){var q=a.ph[k];g+='<div class="row"><span>'+r[0]+'</span><div class="bar"><i style="left:'+(r[1]/tot*100)+'%;width:'+(r[2]/tot*100)+'%"></i><i class="lo" style="left:'+(q[1]/tot*100)+'%;width:'+(q[2]/tot*100)+'%"></i></div></div>'});
+    $('tl-gantt').innerHTML=g;
+    var cp=b.drv,N={'site works':'Civil, structure, utilities and fire systems decide your end date. A frozen layout and one owner for all interfaces between packages saves the most time here.','power connection':'Your power connection and transformer arrive last. Apply as soon as the load estimate is reliable and consider interim supply for trials.','machine delivery':'Machine lead times decide your end date. Freeze the process and place orders for long lead machines in the first weeks, with milestone based delivery terms.'};
+    $('tl-cp').textContent='Critical path: '+cp;$('tl-cpn').textContent=N[cp];
+    var t=['Start building plan, pollution consent, fire and power applications in month one, in parallel with design.','Order PEB steel, cranes and long lead machines as soon as the process is frozen.','Pay partners against signed off milestones and review the plan weekly.'];
+    if($('site').value==='green')t.unshift('Consider a leased shed for the first line while the greenfield plant is built; it can save 6 to 12 months.');
+    if($('mc').value==='imp')t.unshift('Check whether a domestic equivalent exists for imported machines, and plan customs and installation support early.');
+    $('tl-tips').innerHTML=t.map(function(x){return '<li>'+x+'</li>'}).join('');
+  }
+  ['site','cx','pw','mc','st'].forEach(function(i){$(i).addEventListener('change',run);$(i).addEventListener('input',run)});
+  run();
+  var sent=false;document.getElementById('tl').addEventListener('change',function(){if(sent)return;sent=true;window.dataLayer=window.dataLayer||[];dataLayer.push({event:'tool_use',tool_name:'timeline'});if(window.gtag)gtag('event','tool_use',{tool_name:'timeline'})});
+})();
+</script>
