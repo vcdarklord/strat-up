@@ -1,0 +1,72 @@
+---
+layout: base.njk
+title: Join the STRAT UP Consultant Bench
+metaTitle: "Consultant Bench: independent PMO, capex and plant setup consultants in India"
+description: "Join the STRAT UP Consultant Bench. We place experienced independent consultants on PMO, capex, renewable energy, plant setup and transformation projects across India. Free to join."
+permalink: /bench/
+---
+<div class="wrap">
+  <div class="page-head">
+    <span class="tag">For independent consultants</span>
+    <h1>Join the STRAT UP Consultant Bench.</h1>
+    <p>We place experienced independent consultants on capex, PMO, plant setup and transformation projects for manufacturing, infrastructure and energy companies across India. If you have done the work and enjoy being close to the ground, we want to know you.</p>
+  </div>
+  <div class="free"><b>Free to join. Always.</b> STRAT UP holds the client contract, sets clear expectations and pays you on time. You work with one point of contact, and we never charge consultants any fees.</div>
+
+  <h2 class="sec">Who we are looking for</h2>
+  <div class="tiers">
+    <div><b>PMO and programme managers</b><span>Governance, planning, trackers and stakeholder management on large programmes.</span></div>
+    <div><b>Capex and project controls</b><span>Scheduling, cost control, budgeting and reporting for capital projects.</span></div>
+    <div><b>Renewables and power</b><span>Solar, storage, transmission and utility project experience.</span></div>
+    <div><b>Plant setup and operations</b><span>Manufacturing engineering, plant layout, supply chain and quality systems.</span></div>
+  </div>
+  <p style="color:var(--muted);margin:-20px 0 40px">We also work with CA, CS, legal, HR and brand specialists for client projects. Joining the bench does not guarantee work; we match consultants to projects on experience, availability and fit.</p>
+
+  <h2 class="sec">How it works</h2>
+  <div class="steps-v">
+    <div><i>01</i><b>Apply</b><span>Fill in the form below. It takes about five minutes.</span></div>
+    <div><i>02</i><b>Intro call</b><span>A short call about your experience, the work you enjoy and your availability.</span></div>
+    <div><i>03</i><b>References</b><span>We speak to one or two people you have worked with.</span></div>
+    <div><i>04</i><b>Matched to projects</b><span>When a project fits, we brief you, agree terms and introduce you to the client.</span></div>
+  </div>
+
+  <h2 class="sec">Apply now</h2>
+  <form class="form" name="consultant-bench" method="POST" action="/bench/thanks/" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field">
+    <input type="hidden" name="form-name" value="consultant-bench">
+    <input type="hidden" name="source" id="bench-src" value="direct">
+    <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+    <div class="row">
+      <label>Full name<input name="name" required autocomplete="name"></label>
+      <label>City you are based in<input name="city" required placeholder="e.g. Bengaluru"></label>
+    </div>
+    <div class="row">
+      <label>Phone<input name="phone" type="tel" required inputmode="tel" pattern="[0-9+ ]{10,15}" title="10 to 15 digits" autocomplete="tel"></label>
+      <label>Email<input name="email" type="email" required autocomplete="email"></label>
+    </div>
+    <label>LinkedIn profile<input name="linkedin" type="url" required placeholder="https://www.linkedin.com/in/"></label>
+    <div class="row">
+      <label>Total work experience<select name="experience"><option>Under 4 years</option><option>4 to 8 years</option><option>8 to 15 years</option><option>15+ years</option></select></label>
+      <label>Management consulting experience<select name="consulting_experience"><option>None</option><option>Under 2 years</option><option>2 to 5 years</option><option>5+ years</option></select></label>
+    </div>
+    <fieldset><legend>Areas you work in</legend><div class="checks"><label><input type="checkbox" name="areas" value="PMO and programme management"> PMO and programme management</label><label><input type="checkbox" name="areas" value="Capex and project controls"> Capex and project controls</label><label><input type="checkbox" name="areas" value="Renewable energy and power"> Renewable energy and power</label><label><input type="checkbox" name="areas" value="Plant setup and manufacturing engineering"> Plant setup and manufacturing engineering</label><label><input type="checkbox" name="areas" value="Operations and supply chain"> Operations and supply chain</label><label><input type="checkbox" name="areas" value="Quality and certifications"> Quality and certifications</label><label><input type="checkbox" name="areas" value="Defence and aerospace"> Defence and aerospace</label><label><input type="checkbox" name="areas" value="Strategy and transformation"> Strategy and transformation</label><label><input type="checkbox" name="areas" value="Finance, CA and CS"> Finance, CA and CS</label><label><input type="checkbox" name="areas" value="Legal and compliance"> Legal and compliance</label><label><input type="checkbox" name="areas" value="HR and talent"> HR and talent</label><label><input type="checkbox" name="areas" value="Brand and digital"> Brand and digital</label></div></fieldset>
+    <div class="row">
+      <label>Highest qualifications<input name="education" placeholder="e.g. B.Tech Mechanical, MBA"></label>
+      <label>Available from<select name="availability"><option>Immediately</option><option>Within 30 days</option><option>30 to 90 days</option><option>Not now, keep me posted</option></select></label>
+    </div>
+    <div class="row">
+      <label>Preferred engagement<select name="engagement"><option>Full time, 6 months or more</option><option>Part time, a few days a week</option><option>Short projects</option><option>Open to all</option></select></label>
+      <label>Work location<select name="work_location"><option>On site anywhere in India</option><option>Hybrid with travel</option><option>Remote</option><option>My city only</option></select></label>
+    </div>
+    <label>Expected monthly fee for a full time engagement (optional)<input name="expected_fee" placeholder="e.g. ₹3 lakh per month"></label>
+    <label>Two or three projects you are proud of, with your role and the size of the project<textarea name="projects" rows="5" required></textarea></label>
+    <label>CV (optional, PDF or Word, up to 5 MB)<input name="cv" type="file" accept=".pdf,.doc,.docx"></label>
+    <label class="consent"><input type="checkbox" name="consent" value="yes" required><span>I agree to STRAT UP storing and using these details to evaluate my profile and contact me about projects, as described in the <a href="/privacy/" style="color:var(--orange)">privacy policy</a>.</span></label>
+    <button type="submit" data-track="bench_apply">Apply to join the bench</button>
+    <p style="color:var(--muted);font-size:.85rem">Please do not share PAN, Aadhaar or bank details here. We collect these privately only when we agree an engagement.</p>
+  </form>
+</div>
+<script>
+(function(){var f=document.getElementById('bench-src');if(!f)return;var s=(new URLSearchParams(location.search).get('src')||'').replace(/[^a-z0-9_]/gi,'').slice(0,30);
+try{if(s)sessionStorage.setItem('su_src',s);else s=sessionStorage.getItem('su_src')||'';}catch(e){}f.value=s||'direct';
+var cv=document.querySelector('input[name=cv]');if(cv)cv.addEventListener('change',function(){if(cv.files[0]&&cv.files[0].size>5242880){alert('Please choose a CV smaller than 5 MB.');cv.value='';}});})();
+</script>
