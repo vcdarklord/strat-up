@@ -4,15 +4,15 @@ eleventyExcludeFromCollections: true
 ---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://strat-up.in/</loc></url>
-  <url><loc>https://strat-up.in/about/</loc></url>
-  <url><loc>https://strat-up.in/playbook/</loc></url>
-  <url><loc>https://strat-up.in/aerospace-park-vendor-guide/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://strat-up.in/capex-pmo/</loc></url>
-  <url><loc>https://strat-up.in/msme-growth/</loc></url>
-  <url><loc>https://strat-up.in/vendors/</loc></url>
-  <url><loc>https://strat-up.in/bench/</loc></url>
-  <url><loc>https://strat-up.in/privacy/</loc></url>
+{%- set pages = [
+  ['/', '2026-12-26'], ['/services/', '2026-12-26'], ['/plant-setup/', '2026-12-26'], ['/capex-pmo/', '2026-12-26'],
+  ['/msme-growth/', '2026-12-26'], ['/defence-entry/', '2026-12-26'], ['/about/', '2026-12-26'], ['/playbook/', '2026-12-26'],
+  ['/aerospace-park-vendor-guide/', '2026-12-02'], ['/join/', '2026-12-26'], ['/vendors/', '2026-12-26'], ['/bench/', '2026-12-26'],
+  ['/privacy/', '2026-12-24']
+] %}
+{%- for p in pages %}
+  <url><loc>https://strat-up.in{{ p[0] }}</loc><lastmod>{{ p[1] }}</lastmod></url>
+{%- endfor %}
 {%- for post in collections.posts %}
   <url><loc>https://strat-up.in{{ post.url }}</loc><lastmod>{{ post.date | isoDate }}</lastmod></url>
 {%- endfor %}

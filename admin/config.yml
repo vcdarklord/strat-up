@@ -42,7 +42,8 @@ collections:
       - label: Category
         name: category
         widget: select
-        options: ["Defence & Licensing", "Plant Setup", "Fundraising & Governance", "Operations", "Founder Notes"]
+        options: ["Defence & Licensing", "Plant Setup", "Growth & Diversification", "Fundraising & Governance", "Operations", "Founder Notes"]
+      - { label: Card title text (shown when there is no cover image), name: thumb, widget: string, required: false }
       - { label: Cover image, name: image, widget: image, required: false }
       - { label: Cover image description, name: imageAlt, widget: string, required: false }
       - { label: Article, name: body, widget: markdown }

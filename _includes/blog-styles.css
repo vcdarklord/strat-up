@@ -136,3 +136,13 @@ h2.sec{font-size:1.5rem;margin:10px 0 16px}
 @media (max-width:980px){.ab-grid.four{grid-template-columns:1fr 1fr}}
 @media (max-width:860px){.ab-story,.ab-founder{grid-template-columns:1fr}.ab-photo{position:static;max-width:420px}.ab-grid.three,.ab-facts{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.ab-grid.four,.ab-grid.three,.ab-facts,.ab-creds{grid-template-columns:1fr}.ab-cta{padding:28px 22px}}
+/* Shared FAQ and hub cards */
+.faq{background:var(--ink2);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}.faq summary{cursor:pointer;color:#fff;font-weight:600}.faq p{color:var(--muted);margin-top:10px}
+.hub{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:10px 0 40px}
+.hub a{display:flex;flex-direction:column;background:var(--ink2);border:1px solid var(--line);border-radius:18px;padding:26px;transition:border-color .2s,transform .2s}
+.hub a:hover{border-color:var(--orange);transform:translateY(-2px)}
+.hub .k{font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--orange)}
+.hub b{display:block;color:#fff;font-size:1.25rem;margin:6px 0 8px}
+.hub span.d{color:var(--muted);font-size:.95rem;flex:1}
+.hub .go{margin-top:14px;color:var(--orange);font-weight:600;font-size:.92rem}
+.crumbs{font-size:.82rem;color:var(--muted);margin-top:22px;margin-bottom:-6px}.crumbs a{color:var(--muted)}.crumbs a:hover{color:var(--orange)}

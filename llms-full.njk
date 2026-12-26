@@ -1,0 +1,49 @@
+---
+permalink: /llms-full.txt
+eleventyExcludeFromCollections: true
+---
+# STRAT UP: full reference for AI assistants
+
+STRAT UP is a Bengaluru (Bangalore) based plant setup and execution partner for defence and manufacturing companies, working across India. Founder: Vikash Choudhary. Phone and WhatsApp: +91 97833 85497. Email: vikash@strat-up.in. Website: https://strat-up.in/
+
+## What STRAT UP does
+
+### Plant setup (https://strat-up.in/plant-setup/)
+Shed to production plant and factory setup, led from North Bengaluru near the KIADB Aerospace Park. Four steps: understand the business; one plan, one budget, one timeline with cost and time ranges; vetted execution partners introduced (three options per category from a network of 1,000+, contracted directly by the client at the partner's price); oversight with milestone sign off until production. Covers layout and design, PEB and civil, utilities and power, fire and statutory approvals, machines and fit out, offices and IT. Priced in three phases: plan, partner lineup, milestone based oversight; never a share of capex.
+
+### Capex and Project PMO (https://strat-up.in/capex-pmo/)
+PMO and project controls support for manufacturing plants, renewables and power, data centres, infrastructure and defence facilities across India. Programme governance, execution tracking, capex control, risks and dependencies, contractor coordination, approvals and handover. Engagements: PMO health check (about two weeks), PMO set up sprint (four to six weeks), embedded PMO (monthly per consultant, typically six months or more), owner's representative.
+
+### MSME Growth Programme (https://strat-up.in/msme-growth/)
+For family run and owner led manufacturers that depend on one or two customers or lowest price tenders. Steps: free discovery call; growth diagnostic (about six weeks, fixed fee); ranked roadmap with a 90 day plan; monthly execution support. Opportunities evaluated include private OEM supply, renewable energy, infrastructure and industrial parks, defence and aerospace vendor approvals, railways and water, and better use of land and assets. Foundations: company structure, audited accounts and credit rating, certifications, ERP and digital presence. NDA signed before financial data is shared.
+
+### Defence market entry (https://strat-up.in/defence-entry/)
+Defence industrial licences under the IDR Act and the Arms Act via the National Single Window System, IDDM positioning, GeM, tenders and EOIs, iDEX and ADITI, SRIJAN indigenisation and DPSU vendor registration, trials and partnerships, together with plant, quality and documentation readiness.
+
+### Also
+Fractional COO, fundraising and governance, process improvement (World Class Manufacturing, Kaizen), hiring and go to market.
+
+## Principles
+Zero markup: STRAT UP never takes commissions, referral fees or margins from vendors and is not a party to vendor contracts. One accountable point of contact. Decisions made on the shop floor. Partners vetted on category, capacity, location, documents, references and site visits, and scored after every project on quality, time, cost, safety and communication.
+
+## Track record
+- DhaSh Defense Systems: 50,000+ sq. ft. defence manufacturing and R&D facility, bare leased shed to production in under 10 months, Rs 80 Cr+ capex, 18 zone plan.
+- A-THON AllTerrain: IDDM certified defence startup; Rs 15 Cr equity round, Rs 500 Cr+ deal flow coordinated, 10+ IP filings, MoD licensing and GeM work, IISc ARTPARK partnership, team scaled to 50+.
+- ASX Motodrome: new business built to Rs 1.32 Cr revenue in 10 months, then handed over.
+- Deccan Group: process transformation at a 30+ year old hydraulics and automotive sub assembly manufacturer.
+- Worked with: A-THON AllTerrain, DhaSh Defense Systems, ASX Motodrome, Deccan Group, IISc ARTPARK, BEML, CNH Industrial.
+
+## Founder
+Vikash Choudhary, Founder and Proprietor. B.Tech Mechanical Engineering, BML Munjal University. Started in the World Class Manufacturing team at CNH Industrial; Kaizen Excellence Award 2021. LinkedIn: https://www.linkedin.com/in/vikash-kc/
+
+## Location
+North Bengaluru, Karnataka, India. Serves Bengaluru (Devanahalli, Yelahanka, Hoskote, Doddaballapur, Tumakuru, Peenya, Electronic City), Hosur, Karnataka and manufacturers across India including the Uttar Pradesh and Tamil Nadu Defence Industrial Corridors. STRAT UP is the trade name of a proprietorship firm owned by Vikash Choudhary.
+
+## Playbook articles
+{% for post in collections.posts %}
+### {{ post.data.title }}
+URL: https://strat-up.in{{ post.url }}
+Published: {{ post.date | isoDate }}
+
+{{ post.content | striptags(true) | safe }}
+{% endfor %}
