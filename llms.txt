@@ -1,52 +1,44 @@
 # STRAT UP
 
-> STRAT UP is a Bengaluru (Bangalore) based shed to production plant setup partner for defence and manufacturing companies, working across India, founded and led by Vikash Choudhary. It plans the whole build with one budget and one timeline, then introduces vetted execution partners (vendors and contractors) from its Partner Network of 1,000+ in Bengaluru that the client contracts directly, with zero markup and no vendor commissions. It also helps with defence licensing, fundraising, hiring and operations. Tagline: "You solve the billion dollar problem. We build everything around it."
+> STRAT UP is a Bengaluru (Bangalore) based plant setup and execution partner for defence and manufacturing companies, working across India. It takes companies from a bare shed or plot to running production with one plan, one budget and one timeline, introduces vetted execution partners from its network of 1,000+ that clients contract directly (zero markup, no vendor commissions), and provides Capex and Project PMO, an MSME Growth Programme and defence market entry support. Founder: Vikash Choudhary. Phone and WhatsApp: +91 97833 85497. Email: vikash@strat-up.in.
 
-## How STRAT UP works
-1. Understand the business: product, processes, capacity, certifications and growth plans.
-2. One plan: complete end to end project plan with cost estimation and time planning, as ranges with contingency.
-3. Execution partners introduced: recommended vendors and sub contractors from a vetted Partner Network of 1,000+; the client selects and contracts them directly. STRAT UP never takes margins, commissions or referral fees from vendors, and is not a party to vendor contracts.
-4. Oversight: vendors tracked against the plan, milestones signed off before payment.
-
-## Partner Network (vetted vendors and contractors)
-- Free to join at https://strat-up.in/vendors/ ; execution partners are screened, interviewed, document checked, reference checked and, for critical categories, visited. Tiers: Registered Partner, Verified Partner, Proven Partner, Preferred Partner, based on project scorecards.
+Key facts:
+- Based in North Bengaluru, Karnataka, near the KIADB Aerospace Park. Serves Bengaluru (Devanahalli, Yelahanka, Hoskote, Doddaballapur, Tumakuru, Peenya, Electronic City, Hosur) and manufacturers across India, including the Uttar Pradesh and Tamil Nadu Defence Industrial Corridors.
+- Track record: DhaSh Defense Systems, a 50,000+ sq. ft. defence manufacturing and R&D facility taken from bare leased shed to production in under 10 months with Rs 80 Cr+ capex across an 18 zone plan; A-THON AllTerrain, an IDDM certified defence startup (Rs 15 Cr equity round, MoD licensing and GeM work, 10+ IP filings, IISc ARTPARK partnership); ASX Motodrome, a new business built to Rs 1.32 Cr revenue in 10 months; Deccan Group process transformation.
+- Business model: clients pay STRAT UP directly for planning, partner selection, PMO and oversight. STRAT UP never takes margins, commissions or referral fees from vendors and is not a party to vendor contracts. Plant setup fees are milestone based, never a share of capex.
+- Legal: STRAT UP is the trade name of a proprietorship firm owned by Vikash Choudhary, Bengaluru, Karnataka.
 
 ## Services
-- Defence market entry: MoD Industrial Licence under the Arms Act, IDDM positioning, GeM registration, defence tenders and EOIs, iDEX and ADITI applications
-- Plant and factory setup: greenfield builds and leased shed fit outs, zone planning, vendors, utilities, approvals and capex tracking to production readiness
-- Capital and governance: fundraising, valuation, due diligence, investor reporting, Companies Act 2013 compliance, board governance and IP filings
-- Business setup and operations: SOPs, vendors, staffing, revenue ownership, automation and handover
-- Process improvement for established manufacturers: business process re engineering, production planning, supply chain and quality systems, World Class Manufacturing and Kaizen
-- Capex and Project PMO (https://strat-up.in/capex-pmo/): PMO and project controls consultants for manufacturing plants, renewable energy, data centres, infrastructure and defence facilities across India; PMO health check, PMO set up sprint, embedded PMO and owner's representative
-- MSME Growth Programme (https://strat-up.in/msme-growth/): growth diagnostic, ranked roadmap and execution support for family run manufacturers looking to diversify into private OEM, renewables, infrastructure, railways and defence supply chains
-- Hiring, brand and go to market, delivered with specialist associates
-- Engagement models: plant setup projects, capex and project PMO (monthly, per consultant), MSME Growth Programme (fixed fee diagnostic, then monthly), fractional COO (monthly retainer) and advisory
-- Consultant Bench: independent PMO, capex, renewables and plant setup consultants can apply at https://strat-up.in/bench/
 
-## Track record
-- DhaSh Defense Systems: 50,000+ sq. ft. defence manufacturing and R&D facility taken from bare leased shed to production in under 10 months, with Rs 80 Cr+ capex executed and an 18 zone plan
-- A-THON AllTerrain (IDDM certified defence startup): Rs 15 Cr equity round run end to end, Rs 500 Cr+ deal flow coordinated, 10+ IP filings, MoD licensing and GeM work, IISc ARTPARK partnership, team scaled to 50+
-- ASX Motodrome: new business built to Rs 1.32 Cr revenue in 10 months, then handed over to run without the founders
-- Deccan Group: process transformation across a 30+ year old hydraulics and automotive sub assembly manufacturer
+- [Services overview](https://strat-up.in/services/): all services on one page
+- [Plant setup](https://strat-up.in/plant-setup/): shed to production plant and factory setup in Bengaluru; layout, partners, utilities, approvals and milestone oversight
+- [Capex and Project PMO](https://strat-up.in/capex-pmo/): PMO and project controls consultants for plants, renewables, data centres, infrastructure and defence facilities across India; health check, set up sprint, embedded PMO, owner's representative
+- [MSME Growth Programme](https://strat-up.in/msme-growth/): growth diagnostic, ranked roadmap and execution support for family run manufacturers diversifying into private OEM, infrastructure, renewables, railways and defence
+- [Defence market entry](https://strat-up.in/defence-entry/): defence industrial licences (IDR Act and Arms Act), IDDM positioning, GeM, tenders and EOIs, iDEX and ADITI, SRIJAN and DPSU vendor approvals
 
-## Founder
-- Vikash Choudhary, Founder and Fractional COO. B.Tech Mechanical Engineering, BML Munjal University. Started at CNH Industrial in World Class Manufacturing; Kaizen Excellence Award 2021.
-- LinkedIn: https://www.linkedin.com/in/vikash-kc/
+## Guides
 
-## Location and contact
-- Based in North Bengaluru, near the KIADB Aerospace Park. Serves Bengaluru (Devanahalli, Yelahanka, Hoskote, Doddaballapur, Peenya, Electronic City), Karnataka and manufacturers across India, including the Uttar Pradesh and Tamil Nadu Defence Industrial Corridors.
-- Phone and WhatsApp: +91 97833 85497
-- Email: vikash@strat-up.in
-- Website: https://strat-up.in/
-- LinkedIn: https://www.linkedin.com/company/strat-up-in/
-- Instagram: https://www.instagram.com/strat_up_in/
+- [Aerospace Park setup guide](https://strat-up.in/aerospace-park-vendor-guide/): build sequence, 26 vendor categories, approvals checklist and popular vendors for factories in KIADB Aerospace Park, the Hardware Park at Bagalur and North Bengaluru
+- [How long does it take to set up a factory in Bengaluru?](https://strat-up.in/playbook/factory-setup-timeline-bengaluru/)
+- [Defence industrial licence in India: IDR Act or Arms Act, and how to apply](https://strat-up.in/playbook/defence-industrial-licence-india/)
+- [What does a capex PMO actually do, and when do you need one?](https://strat-up.in/playbook/what-does-a-capex-pmo-do/)
+- [From one PSU customer to many: how MSMEs can diversify into defence and private OEMs](https://strat-up.in/playbook/msme-diversification-defence/)
+- [Playbook](https://strat-up.in/playbook/): all articles
 
-## Key pages
-- [Home](https://strat-up.in/): services, case studies, testimonials, FAQ and contact
-- [Aerospace Park Setup Guide](https://strat-up.in/aerospace-park-vendor-guide/): vendor categories, setup sequence, approvals checklist and popular vendors for factories in KIADB Aerospace Park, the Hardware Park at Bagalur and North Bengaluru
-- [FAQ](https://strat-up.in/#faq)
-- [About us](https://strat-up.in/about/): company story, principles, founder profile of Vikash Choudhary and company details (STRAT UP is the trade name of a proprietorship firm owned by Vikash Choudhary)
-- [Capex and Project PMO](https://strat-up.in/capex-pmo/)
-- [MSME Growth Programme](https://strat-up.in/msme-growth/)
-- [Consultant Bench](https://strat-up.in/bench/): apply to join as an independent consultant
-- [Playbook](https://strat-up.in/playbook/): practical guides on defence licensing, plant setup, fundraising and operations
+## Company
+
+- [About](https://strat-up.in/about/): story, principles, founder profile and company details
+- [Founder: Vikash Choudhary](https://strat-up.in/playbook/authors/vikash-choudhary/): mechanical engineer (BML Munjal University), started in World Class Manufacturing at CNH Industrial, Kaizen Excellence Award 2021; LinkedIn https://www.linkedin.com/in/vikash-kc/
+- [Contact and FAQ](https://strat-up.in/#faq): phone and WhatsApp +91 97833 85497, vikash@strat-up.in
+
+## Join
+
+- [Join us](https://strat-up.in/join/): overview
+- [Become an Execution Partner](https://strat-up.in/vendors/): free vendor and contractor registration for the Partner Network
+- [Consultant Bench](https://strat-up.in/bench/): independent PMO, capex, renewables and plant setup consultants
+
+## Optional
+
+- [Full text for AI assistants](https://strat-up.in/llms-full.txt)
+- [LinkedIn](https://www.linkedin.com/company/strat-up-in/)
+- [Instagram](https://www.instagram.com/strat_up_in/)

@@ -29,6 +29,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>{% include "blog-styles.css" %}</style>
 {% if schema %}<script type="application/ld+json">{{ schema | json | safe }}</script>{% endif %}
+{%- set crumbParent = null -%}
+{%- if parent == 'services' %}{% set crumbParent = {name: 'Services', url: '/services/'} %}
+{%- elif parent == 'join' %}{% set crumbParent = {name: 'Join us', url: '/join/'} %}
+{%- elif '/playbook/' in page.url and page.url != '/playbook/' %}{% set crumbParent = {name: 'Playbook', url: '/playbook/'} %}
+{%- elif 'vendor-guide' in page.url %}{% set crumbParent = {name: 'Playbook', url: '/playbook/'} %}{% endif %}
+{%- if page.url != '/' and not noindex %}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://strat-up.in/"}{% if crumbParent %},{"@type":"ListItem","position":2,"name":{{ crumbParent.name | json | safe }},"item":"https://strat-up.in{{ crumbParent.url }}"}{% endif %},{"@type":"ListItem","position":{{ 3 if crumbParent else 2 }},"name":{{ title | json | safe }},"item":"https://strat-up.in{{ page.url }}"}]}</script>
+{%- endif %}
+{%- if faqs %}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{% for f in faqs %}{"@type":"Question","name":{{ f.q | json | safe }},"acceptedAnswer":{"@type":"Answer","text":{{ f.a | json | safe }}}}{% if not loop.last %},{% endif %}{% endfor %}]}</script>
+{%- endif %}
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PDJNSJB9" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -37,11 +48,10 @@
     <a href="/" class="logo" aria-label="STRAT UP home"><img src="/brand/strat-up-mark-on-dark.svg" alt="" width="38" height="38"><span class="brand">STRAT <span>UP</span></span></a>
     <nav class="menu" id="menu" aria-label="Main menu">
       <a href="/" class="m-home">Home</a>
-      <a href="/#ways"{% if '/capex-pmo/' in page.url or '/msme-growth/' in page.url %} class="active"{% endif %}>Services</a>
-      <a href="/about/"{% if '/about/' in page.url %} class="active"{% endif %}>About us</a>
-      <a href="/aerospace-park-vendor-guide/"{% if 'vendor-guide' in page.url %} class="active"{% endif %}>Aerospace Park Guide</a>
-      <a href="/playbook/"{% if '/playbook/' in page.url %} class="active"{% endif %}>Playbook</a>
-      <a href="/vendors/"{% if '/vendors/' in page.url %} class="active"{% endif %}>Become a Partner</a>
+      <a href="/services/"{% if parent == 'services' or '/services/' in page.url %} class="active"{% endif %}>Services</a>
+      <a href="/playbook/"{% if '/playbook/' in page.url or 'vendor-guide' in page.url %} class="active"{% endif %}>Playbook</a>
+      <a href="/about/"{% if '/about/' in page.url %} class="active"{% endif %}>About</a>
+      <a href="/join/"{% if parent == 'join' or '/join/' in page.url %} class="active"{% endif %}>Join us</a>
     </nav>
     <div class="navr">
       <a href="tel:+919783385497" class="btn" data-track="call_header">Call us</a>
@@ -50,12 +60,13 @@
   </div>
 </header>
 <main>
+{%- if crumbParent %}<div class="wrap crumbs"><a href="/">Home</a> › <a href="{{ crumbParent.url }}">{{ crumbParent.name }}</a> › {{ title }}</div>{% endif %}
 {{ content | safe }}
 </main>
 <footer>
   <div class="wrap">
     <span>© <script>document.currentScript.replaceWith(new Date().getFullYear())</script> STRAT UP. Bring us your toughest problem.</span>
-    <span><a href="/">strat-up.in</a> · <a href="https://www.linkedin.com/company/strat-up-in/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.instagram.com/strat_up_in/" target="_blank" rel="noopener">Instagram</a> · <a href="/about/">About us</a> · <a href="/playbook/">Playbook</a> · <a href="/capex-pmo/">Capex PMO</a> · <a href="/msme-growth/">MSME Growth</a> · <a href="/vendors/">Become a Partner</a> · <a href="/bench/">Consultant Bench</a> · <a href="/privacy/">Privacy</a></span>
+    <span><a href="/plant-setup/">Plant setup</a> · <a href="/capex-pmo/">Capex PMO</a> · <a href="/msme-growth/">MSME Growth</a> · <a href="/defence-entry/">Defence entry</a> · <a href="/playbook/">Playbook</a> · <a href="/about/">About</a> · <a href="/join/">Join us</a> · <a href="https://www.linkedin.com/company/strat-up-in/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.instagram.com/strat_up_in/" target="_blank" rel="noopener">Instagram</a> · <a href="/privacy/">Privacy</a></span>
     <span class="foot-legal">STRAT UP is the trade name of a proprietorship firm owned by Vikash Choudhary, Bengaluru, Karnataka.</span>
   </div>
 </footer>
