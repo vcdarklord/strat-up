@@ -1,0 +1,159 @@
+// Runs automatically after Netlify accepts a form submission (event function).
+// Sends website enquiries to HubSpot as a contact plus a deal at "New enquiry".
+// Vendor and bench applications are ignored on purpose (supply side, not sales).
+//
+// Needs one environment variable in Netlify: HUBSPOT_TOKEN
+// (a HubSpot private app access token with contacts and deals read/write scopes).
+// Optional: HUBSPOT_PIPELINE (default "Plant setup"), HUBSPOT_STAGE (default "New enquiry").
+
+const API = 'https://api.hubapi.com';
+
+async function hs(path, token, init = {}) {
+  const res = await fetch(API + path, {
+    ...init,
+    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json', ...(init.headers || {}) },
+  });
+  const text = await res.text();
+  let body = null;
+  try { body = text ? JSON.parse(text) : null; } catch { body = { raw: text }; }
+  if (!res.ok) {
+    const err = new Error(`HubSpot ${init.method || 'GET'} ${path} failed: ${res.status} ${body && body.message ? body.message : text.slice(0, 200)}`);
+    err.status = res.status;
+    err.body = body;
+    throw err;
+  }
+  return body;
+}
+
+// Create or update, retrying with only standard properties if a custom one is rejected.
+async function withFallback(fn, props, standardKeys) {
+  try {
+    return await fn(props);
+  } catch (e) {
+    if (e.status !== 400) throw e;
+    const core = Object.fromEntries(Object.entries(props).filter(([k]) => standardKeys.includes(k)));
+    console.warn('Retrying with standard properties only:', e.message);
+    return fn(core);
+  }
+}
+
+export function normalisePhone(raw = '') {
+  const digits = String(raw).replace(/[^0-9+]/g, '');
+  if (/^\+/.test(digits)) return digits;
+  if (/^91\d{10}$/.test(digits)) return '+' + digits;
+  if (/^0\d{10}$/.test(digits)) return '+91' + digits.slice(1);
+  if (/^\d{10}$/.test(digits)) return '+91' + digits;
+  return digits;
+}
+
+export function splitName(name = '') {
+  const parts = String(name).trim().split(/\s+/).filter(Boolean);
+  if (parts.length <= 1) return { firstname: parts[0] || 'Website enquiry', lastname: '' };
+  return { firstname: parts.slice(0, -1).join(' '), lastname: parts[parts.length - 1] };
+}
+
+async function findPipeline(token, pipelineName, stageName) {
+  const { results = [] } = await hs('/crm/v3/pipelines/deals', token);
+  const norm = (s) => String(s || '').trim().toLowerCase();
+  const pipeline = results.find((p) => norm(p.label) === norm(pipelineName)) || results[0];
+  if (!pipeline) return {};
+  const stage = (pipeline.stages || []).find((s) => norm(s.label) === norm(stageName))
+    || [...(pipeline.stages || [])].sort((a, b) => a.displayOrder - b.displayOrder)[0];
+  return { pipeline: pipeline.id, dealstage: stage && stage.id };
+}
+
+async function findContactByPhone(token, phone) {
+  if (!phone) return null;
+  const body = {
+    filterGroups: [{ filters: [{ propertyName: 'phone', operator: 'EQ', value: phone }] }],
+    properties: ['firstname', 'lastname', 'phone'],
+    limit: 1,
+  };
+  const r = await hs('/crm/v3/objects/contacts/search', token, { method: 'POST', body: JSON.stringify(body) });
+  return r && r.results && r.results[0] ? r.results[0] : null;
+}
+
+export async function sendEnquiry(data, token, opts = {}) {
+  const phone = normalisePhone(data.phone);
+  const source = String(data.source || 'direct').slice(0, 200);
+  const area = String(data.area || 'Not sure yet');
+  const company = String(data.company || '').trim();
+  const message = String(data.message || '').trim();
+
+  const contactProps = {
+    ...splitName(data.name),
+    phone,
+    company,
+    lifecyclestage: 'lead',
+    hs_lead_status: 'NEW',
+    lead_source_detail: source,
+    lead_method: 'Enquiry form',
+  };
+  const contactStd = ['firstname', 'lastname', 'phone', 'company', 'lifecyclestage', 'hs_lead_status'];
+
+  let contact = await findContactByPhone(token, phone);
+  if (contact) {
+    // Do not overwrite lifecycle on returning contacts; just refresh details.
+    const { lifecyclestage, hs_lead_status, ...rest } = contactProps;
+    // Only send fields that have a value, so blanks never overwrite existing data.
+    const upd = Object.fromEntries(Object.entries(rest).filter(([, v]) => v !== '' && v != null));
+    await withFallback(
+      (p) => hs(`/crm/v3/objects/contacts/${contact.id}`, token, { method: 'PATCH', body: JSON.stringify({ properties: p }) }),
+      upd, contactStd,
+    );
+  } else {
+    contact = await withFallback(
+      (p) => hs('/crm/v3/objects/contacts', token, { method: 'POST', body: JSON.stringify({ properties: p }) }),
+      contactProps, contactStd,
+    );
+  }
+
+  const { pipeline, dealstage } = await findPipeline(token, opts.pipelineName || 'Plant setup', opts.stageName || 'New enquiry');
+  const who = company || String(data.name || 'Website enquiry').trim();
+  const description = [
+    `Area: ${area}`,
+    `Source: ${source}`,
+    `Phone: ${phone}`,
+    message ? `Message: ${message}` : null,
+  ].filter(Boolean).join('\n');
+
+  const dealProps = { dealname: `${who} · ${area}`.slice(0, 250), description, ...(pipeline ? { pipeline } : {}), ...(dealstage ? { dealstage } : {}) };
+  const deal = await hs('/crm/v3/objects/deals', token, {
+    method: 'POST',
+    body: JSON.stringify({
+      properties: dealProps,
+      associations: [{ to: { id: contact.id }, types: [{ associationCategory: 'HUBSPOT_DEFINED', associationTypeId: 3 }] }],
+    }),
+  });
+  return { contactId: contact.id, dealId: deal.id };
+}
+
+// Classic handler format, which Netlify supports for event-triggered functions.
+export const handler = async (event) => {
+  let payload;
+  try {
+    const body = JSON.parse(event.body || '{}');
+    payload = body.payload || body;
+  } catch {
+    return { statusCode: 400, body: 'Bad payload' };
+  }
+  if (!payload || payload.form_name !== 'enquiry') return { statusCode: 200, body: 'Ignored' };
+
+  const token = process.env.HUBSPOT_TOKEN;
+  if (!token) {
+    console.error('HUBSPOT_TOKEN is not set; enquiry kept in Netlify Forms only.');
+    return { statusCode: 200, body: 'No token' };
+  }
+  try {
+    const r = await sendEnquiry(payload.data || {}, token, {
+      pipelineName: process.env.HUBSPOT_PIPELINE,
+      stageName: process.env.HUBSPOT_STAGE,
+    });
+    console.log('Sent enquiry to HubSpot', r);
+    return { statusCode: 200, body: 'OK' };
+  } catch (e) {
+    // The submission is still saved in Netlify Forms and emailed as before.
+    console.error(e.message, e.body ? JSON.stringify(e.body).slice(0, 500) : '');
+    return { statusCode: 200, body: 'HubSpot error' };
+  }
+};
