@@ -1,0 +1,19 @@
+---
+layout: base.njk
+title: Application received
+description: Thank you for applying to the STRAT UP Consultant Bench.
+permalink: /bench/thanks/
+eleventyExcludeFromCollections: true
+noindex: true
+---
+<div class="narrow" style="padding:90px 0;text-align:center">
+  <span class="tag">Application received</span>
+  <h1 style="font-size:clamp(2rem,5vw,2.8rem);margin:16px 0 12px">Thank you for applying.</h1>
+  <p style="color:var(--muted)">We read every application and will set up a short call when your experience matches a current or upcoming project. Joining the bench is free, and we never charge consultants any fees.</p>
+  <p style="margin-top:26px"><a href="/" style="color:var(--orange);font-weight:600">Back to strat-up.in</a></p>
+</div>
+<script>
+(function(){var k='su_bench_sent';try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}
+window.dataLayer=window.dataLayer||[];if(window.gtag)gtag('event','bench_application',{form_name:'consultant-bench'});
+dataLayer.push({event:'bench_application_form',form_name:'consultant-bench'});})();
+</script>

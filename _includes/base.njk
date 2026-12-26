@@ -37,7 +37,7 @@
     <a href="/" class="logo" aria-label="STRAT UP home"><img src="/brand/strat-up-mark-on-dark.svg" alt="" width="38" height="38"><span class="brand">STRAT <span>UP</span></span></a>
     <nav class="menu" id="menu" aria-label="Main menu">
       <a href="/" class="m-home">Home</a>
-      <a href="/#how">How we work</a>
+      <a href="/#ways"{% if '/capex-pmo/' in page.url or '/msme-growth/' in page.url %} class="active"{% endif %}>Services</a>
       <a href="/about/"{% if '/about/' in page.url %} class="active"{% endif %}>About us</a>
       <a href="/aerospace-park-vendor-guide/"{% if 'vendor-guide' in page.url %} class="active"{% endif %}>Aerospace Park Guide</a>
       <a href="/playbook/"{% if '/playbook/' in page.url %} class="active"{% endif %}>Playbook</a>
@@ -55,7 +55,7 @@
 <footer>
   <div class="wrap">
     <span>© <script>document.currentScript.replaceWith(new Date().getFullYear())</script> STRAT UP. Bring us your toughest problem.</span>
-    <span><a href="/">strat-up.in</a> · <a href="https://www.linkedin.com/company/strat-up-in/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.instagram.com/strat_up_in/" target="_blank" rel="noopener">Instagram</a> · <a href="/about/">About us</a> · <a href="/playbook/">Playbook</a> · <a href="/vendors/">Become a Partner</a> · <a href="/privacy/">Privacy</a></span>
+    <span><a href="/">strat-up.in</a> · <a href="https://www.linkedin.com/company/strat-up-in/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.instagram.com/strat_up_in/" target="_blank" rel="noopener">Instagram</a> · <a href="/about/">About us</a> · <a href="/playbook/">Playbook</a> · <a href="/capex-pmo/">Capex PMO</a> · <a href="/msme-growth/">MSME Growth</a> · <a href="/vendors/">Become a Partner</a> · <a href="/bench/">Consultant Bench</a> · <a href="/privacy/">Privacy</a></span>
     <span class="foot-legal">STRAT UP is the trade name of a proprietorship firm owned by Vikash Choudhary, Bengaluru, Karnataka.</span>
   </div>
 </footer>

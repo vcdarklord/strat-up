@@ -1,6 +1,6 @@
 # STRAT UP
 
-> STRAT UP is a shed to production plant setup partner for defence and manufacturing companies in Bengaluru (Bangalore), India, founded and led by Vikash Choudhary. It plans the whole build with one budget and one timeline, then introduces vetted execution partners (vendors and contractors) from its Partner Network of 1,000+ in Bengaluru that the client contracts directly, with zero markup and no vendor commissions. It also helps with defence licensing, fundraising, hiring and operations. Tagline: "You solve the billion dollar problem. We build everything around it."
+> STRAT UP is a Bengaluru (Bangalore) based shed to production plant setup partner for defence and manufacturing companies, working across India, founded and led by Vikash Choudhary. It plans the whole build with one budget and one timeline, then introduces vetted execution partners (vendors and contractors) from its Partner Network of 1,000+ in Bengaluru that the client contracts directly, with zero markup and no vendor commissions. It also helps with defence licensing, fundraising, hiring and operations. Tagline: "You solve the billion dollar problem. We build everything around it."
 
 ## How STRAT UP works
 1. Understand the business: product, processes, capacity, certifications and growth plans.
@@ -17,8 +17,11 @@
 - Capital and governance: fundraising, valuation, due diligence, investor reporting, Companies Act 2013 compliance, board governance and IP filings
 - Business setup and operations: SOPs, vendors, staffing, revenue ownership, automation and handover
 - Process improvement for established manufacturers: business process re engineering, production planning, supply chain and quality systems, World Class Manufacturing and Kaizen
+- Capex and Project PMO (https://strat-up.in/capex-pmo/): PMO and project controls consultants for manufacturing plants, renewable energy, data centres, infrastructure and defence facilities across India; PMO health check, PMO set up sprint, embedded PMO and owner's representative
+- MSME Growth Programme (https://strat-up.in/msme-growth/): growth diagnostic, ranked roadmap and execution support for family run manufacturers looking to diversify into private OEM, renewables, infrastructure, railways and defence supply chains
 - Hiring, brand and go to market, delivered with specialist associates
-- Engagement models: fractional COO (monthly retainer), fixed scope projects, and advisory
+- Engagement models: plant setup projects, capex and project PMO (monthly, per consultant), MSME Growth Programme (fixed fee diagnostic, then monthly), fractional COO (monthly retainer) and advisory
+- Consultant Bench: independent PMO, capex, renewables and plant setup consultants can apply at https://strat-up.in/bench/
 
 ## Track record
 - DhaSh Defense Systems: 50,000+ sq. ft. defence manufacturing and R&D facility taken from bare leased shed to production in under 10 months, with Rs 80 Cr+ capex executed and an 18 zone plan
@@ -31,7 +34,7 @@
 - LinkedIn: https://www.linkedin.com/in/vikash-kc/
 
 ## Location and contact
-- Based in North Bengaluru, near the KIADB Aerospace Park. Serves Bengaluru (Devanahalli, Yelahanka, Hoskote, Doddaballapur, Peenya, Electronic City), Karnataka and India.
+- Based in North Bengaluru, near the KIADB Aerospace Park. Serves Bengaluru (Devanahalli, Yelahanka, Hoskote, Doddaballapur, Peenya, Electronic City), Karnataka and manufacturers across India, including the Uttar Pradesh and Tamil Nadu Defence Industrial Corridors.
 - Phone and WhatsApp: +91 97833 85497
 - Email: vikash@strat-up.in
 - Website: https://strat-up.in/
@@ -43,4 +46,7 @@
 - [Aerospace Park Setup Guide](https://strat-up.in/aerospace-park-vendor-guide/): vendor categories, setup sequence, approvals checklist and popular vendors for factories in KIADB Aerospace Park, the Hardware Park at Bagalur and North Bengaluru
 - [FAQ](https://strat-up.in/#faq)
 - [About us](https://strat-up.in/about/): company story, principles, founder profile of Vikash Choudhary and company details (STRAT UP is the trade name of a proprietorship firm owned by Vikash Choudhary)
+- [Capex and Project PMO](https://strat-up.in/capex-pmo/)
+- [MSME Growth Programme](https://strat-up.in/msme-growth/)
+- [Consultant Bench](https://strat-up.in/bench/): apply to join as an independent consultant
 - [Playbook](https://strat-up.in/playbook/): practical guides on defence licensing, plant setup, fundraising and operations
