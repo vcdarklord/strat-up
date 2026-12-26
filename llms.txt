@@ -25,6 +25,24 @@ Key facts:
 - [From one PSU customer to many: how MSMEs can diversify into defence and private OEMs](https://strat-up.in/playbook/msme-diversification-defence/)
 - [Playbook](https://strat-up.in/playbook/): all articles
 
+## Free tools
+
+- [Plant setup cost estimator](https://strat-up.in/tools/plant-setup-cost-estimator/): indicative 2026 rupee ranges for building or fitting out a factory near Bengaluru, line by line
+- [Factory setup timeline planner](https://strat-up.in/tools/factory-setup-timeline/): phase by phase plan and critical path from site handover to production
+- [Defence licence checker](https://strat-up.in/tools/defence-licence-checker/): whether a product likely needs an IDR Act or Arms Act licence, plus FDI, SCOMET export and vendor registration steps
+- [Glossary](https://strat-up.in/glossary/): 60+ plant setup and defence manufacturing terms in India explained
+
+## Locations
+
+- [Locations overview](https://strat-up.in/locations/)
+- [Peenya, Bengaluru](https://strat-up.in/locations/peenya/)
+- [Bommasandra, Jigani and Attibele, Bengaluru](https://strat-up.in/locations/bommasandra-jigani/)
+- [Doddaballapura, North Bengaluru](https://strat-up.in/locations/doddaballapura/)
+- [Narasapura, Kolar](https://strat-up.in/locations/narasapura/)
+- [Tamil Nadu Defence Industrial Corridor and Hosur](https://strat-up.in/locations/tamil-nadu-defence-corridor/)
+- [Uttar Pradesh Defence Industrial Corridor](https://strat-up.in/locations/up-defence-corridor/)
+- [Jhansi node, UP Defence Corridor](https://strat-up.in/locations/jhansi/)
+
 ## Company
 
 - [About](https://strat-up.in/about/): story, principles, founder profile and company details

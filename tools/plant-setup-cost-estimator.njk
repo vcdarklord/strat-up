@@ -1,0 +1,115 @@
+---
+layout: base.njk
+title: Plant setup cost estimator
+metaTitle: "Plant setup cost estimator India: factory shed, utilities and fit out cost per sq ft (free tool)"
+description: "Free plant setup cost estimator for India. Enter your shed size, production type, power load and fit out needs to get an indicative 2026 rupee range for building or fitting out a factory near Bengaluru, line by line."
+permalink: /tools/plant-setup-cost-estimator/
+parent: tools
+schema:
+  "@context": "https://schema.org"
+  "@type": WebApplication
+  name: Plant setup cost estimator
+  url: "https://strat-up.in/tools/plant-setup-cost-estimator/"
+  applicationCategory: BusinessApplication
+  operatingSystem: Any
+  isAccessibleForFree: true
+  offers: { "@type": Offer, price: "0", priceCurrency: INR }
+  description: "Estimates an indicative 2026 rupee range for setting up a factory in India, covering the shed or fit out, flooring, fire protection, power, backup, compressed air, HVAC, cleanrooms, offices, approvals and contingency."
+  publisher: { "@type": ProfessionalService, "@id": "https://strat-up.in/#business", name: STRAT UP, url: "https://strat-up.in/" }
+faqs:
+  - q: "How much does it cost to build a factory shed in Bengaluru?"
+    a: "As an indicative 2026 range, a basic pre engineered (PEB) industrial shed with civil work, steel structure, roofing and a basic floor costs roughly Rs 1,200 to 1,900 per sq ft, before land, utilities, fit out and GST. Heavy engineering sheds with cranes and heavy foundations cost more."
+  - q: "What does it cost to rent an industrial shed near Bengaluru?"
+    a: "Recent market reports put Grade A industrial and warehouse rents around Bengaluru at roughly Rs 23 to 32 per sq ft per month, with top locations such as Bommasandra and Jigani higher, and smaller Grade B sheds lower. Deposits are commonly several months of rent, and rents usually escalate about 5 percent a year."
+  - q: "What is not included in the estimate?"
+    a: "Land, production machines and tooling, GST, and any special process utilities. The estimate is a planning range for the building, services and fit out so you can size the budget before getting quotes."
+  - q: "Why is the range so wide?"
+    a: "Costs depend on design, specification, location, vendor and timing. Some line items, such as power works and approvals, are allowances because published prices are scarce. A site visit and a proper plan with quotes narrows the range quickly."
+---
+<div class="wrap ab">
+  <div class="page-head">
+    <span class="tag">Free tool · Plant setup</span>
+    <h1>Plant setup cost estimator</h1>
+    <p>Size your factory budget before you talk to vendors. Enter a few details and get an indicative 2026 range, line by line, for building or fitting out a plant near Bengaluru. Nothing you enter leaves your browser.</p>
+  </div>
+
+  <div class="tool" id="ce">
+    <form class="tool-in" onsubmit="return false">
+      <div class="f"><label for="rt">1. Route</label>
+        <select id="rt"><option value="lease" selected>Lease an existing shed and fit it out</option><option value="build">Build a new PEB shed on my own plot</option></select></div>
+      <div class="f"><label for="ar">2. Production floor area (sq ft)</label>
+        <input type="number" id="ar" min="2000" max="1000000" step="1000" value="25000"></div>
+      <div class="f"><label for="ty">3. Production type</label>
+        <select id="ty"><option value="light">Light assembly or electronics</option><option value="medium" selected>Machining, fabrication or general engineering</option><option value="heavy">Heavy engineering with cranes</option><option value="clean">Aerospace, defence or precision with cleanroom areas</option></select></div>
+      <div class="f" id="f-cl"><label for="cl">Cleanroom share of floor (ISO 8), percent</label>
+        <input type="number" id="cl" min="0" max="100" step="5" value="15"></div>
+      <div class="f"><label for="kv">4. Connected power load (kVA)</label>
+        <input type="number" id="kv" min="25" max="10000" step="25" value="400"><p class="hint">Not sure? Light plants often need 5 to 10 W per sq ft, machine shops 15 to 30.</p></div>
+      <div class="f"><label for="dg">5. Diesel generator backup</label>
+        <select id="dg"><option value="0">None</option><option value="0.5">Critical loads only (about half)</option><option value="1" selected>Full backup</option></select></div>
+      <div class="f"><label for="of">6. Office, quality lab and amenities (sq ft)</label>
+        <input type="number" id="of" min="0" max="200000" step="500" value="3000"></div>
+    </form>
+
+    <div class="tool-out" aria-live="polite">
+      <div class="sub" style="margin:0">Indicative setup cost, excluding land, machines and GST</div>
+      <div class="big" id="ce-big"></div>
+      <div class="sub" id="ce-psf"></div>
+      <table><thead><tr><th>Item</th><th style="text-align:right">Low</th><th style="text-align:right">High</th></tr></thead><tbody id="ce-rows"></tbody><tfoot><tr><td>Total</td><td class="n" id="ce-lo"></td><td class="n" id="ce-hi"></td></tr></tfoot></table>
+      <div id="ce-rent"></div>
+      <p class="note">Indicative 2026 ranges from market reports, vendor price lists and STRAT UP project experience. Items marked * are allowances where published prices are scarce. Get quotes before you commit capex.</p>
+      <div class="tool-cta"><a class="btn" href="/?src=tool_cost#enquiry" data-track="tool_cost_enquiry">Get a costed plan for my site</a><a class="btn ghost" href="https://wa.me/919783385497?text=Hi%20STRAT%20UP%2C%20I%20used%20the%20cost%20estimator%20and%20would%20like%20to%20discuss%20my%20plant." target="_blank" rel="noopener" data-track="tool_cost_whatsapp">WhatsApp</a></div>
+    </div>
+  </div>
+
+  <section class="ab-sec">
+    <h2>Where the numbers come from</h2>
+    <ul class="ticks">
+      <li><b>Shed and structure:</b> PEB supply and erection commonly quoted at Rs 300 to 600 per sq ft, and a basic all in PEB shed with civil work and floor at roughly Rs 1,200 to 1,900 per sq ft (vendor guides and price listings, 2025 to 2026).</li>
+      <li><b>Rent:</b> Bengaluru industrial and warehouse rents from JLL, Knight Frank and Cushman and Wakefield market reports, 2024 to 2026, with Grade A around Rs 23 to 32 per sq ft per month and Bommasandra and Jigani at the top of the market.</li>
+      <li><b>Utilities:</b> transformer, DG set, compressor, HVAC, fire protection and cleanroom prices from manufacturer and directory listings, 2025 to 2026. In Karnataka, BESCOM charges a supervision fee of 10 percent, capped at Rs 15 lakh, when you execute 11 kV works yourself.</li>
+      <li><b>Allowances:</b> internal electrical, power works, approvals, design and project management are allowances based on STRAT UP project experience, because reliable published rates are scarce.</li>
+    </ul>
+    <p>Pair the budget with a schedule using the <a href="/tools/factory-setup-timeline/" style="color:var(--orange)">factory setup timeline planner</a>, or see how we run a <a href="/plant-setup/" style="color:var(--orange)">shed to production plant setup</a> with zero markup.</p>
+  </section>
+
+  {% include "faq.njk" %}
+</div>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  function n(i,d){var v=parseFloat($(i).value);return isFinite(v)&&v>=0?v:d}
+  function inr(x){if(x>=1e7)return 'Rs '+(x/1e7).toFixed(x>=1e8?1:2)+' Cr';return 'Rs '+(x/1e5).toFixed(x>=1e6?1:2)+' L'}
+  function run(){
+    var rt=$('rt').value,ty=$('ty').value,A=Math.min(n('ar',25000),1e6),kv=n('kv',400),dg=parseFloat($('dg').value),O=n('of',0),
+        C=ty==='clean'?Math.min(n('cl',0),100)/100*A:0,R=[],H={light:.95,medium:1,heavy:1.25,clean:1.05}[ty];
+    $('f-cl').style.display=ty==='clean'?'':'none';
+    function add(l,lo,hi){R.push([l,lo,hi])}
+    var T=A+O;
+    if(rt==='build'){add('PEB shed: civil, steel, roof and basic floor',T*1200*H,T*1900*H)}
+    else{add('Shed repairs and civil modifications *',T*50,T*200);add('Industrial floor upgrade (VDF or trimix)',A*80,A*200)}
+    if(ty==='light'||ty==='clean')add('Epoxy or ESD floor finish',A*55,A*160);
+    add('Internal electrical and lighting *',T*80,T*200);
+    if(kv>100)add('Power: transformer, HT works and BESCOM charges *',kv*1500,kv*3500);else add('Power: LT connection, panels and cabling *',200000,600000);
+    if(dg>0)add('DG set backup',kv*dg*6700,kv*dg*9100);
+    add('Fire hydrant, sprinkler and alarm',T*50,T*200);
+    if(ty!=='light')add('Compressed air system *',ty==='heavy'?900000:600000,ty==='heavy'?2500000:1500000);
+    var tr=O/120+C/50;if(tr>0)add('HVAC for offices'+(C?' and cleanroom':''),tr*55000,tr*140000);
+    if(C)add('Cleanroom, ISO 8',C*1550,C*3200);
+    if(O)add('Office, lab and amenities fit out',O*1500,O*3000);
+    var s0=R.reduce(function(a,r){return a+r[1]},0),s1=R.reduce(function(a,r){return a+r[2]},0);
+    add('Approvals, design and project management *',s0*.03,s1*.06);
+    var c0=R.reduce(function(a,r){return a+r[1]},0),c1=R.reduce(function(a,r){return a+r[2]},0);
+    add('Contingency',c0*.05,c1*.12);
+    var lo=R.reduce(function(a,r){return a+r[1]},0),hi=R.reduce(function(a,r){return a+r[2]},0);
+    $('ce-rows').innerHTML=R.map(function(r){return '<tr><td>'+r[0]+'</td><td class="n">'+inr(r[1])+'</td><td class="n">'+inr(r[2])+'</td></tr>'}).join('');
+    $('ce-lo').textContent=inr(lo);$('ce-hi').textContent=inr(hi);
+    $('ce-big').textContent=inr(lo)+' to '+inr(hi);
+    $('ce-psf').textContent='About Rs '+Math.round(lo/T).toLocaleString('en-IN')+' to '+Math.round(hi/T).toLocaleString('en-IN')+' per sq ft of built area ('+T.toLocaleString('en-IN')+' sq ft).';
+    $('ce-rent').innerHTML=rt==='lease'?'<h3>Plus rent</h3><ul><li>Monthly rent: about '+inr(T*18)+' to '+inr(T*32)+' (Rs 18 to 32 per sq ft per month, Grade B to Grade A).</li><li>Security deposit: commonly 3 to 6 months of rent, about '+inr(T*18*3)+' to '+inr(T*32*6)+'.</li><li>Escalation: usually about 5 percent a year.</li></ul>':'<h3>Plus land</h3><ul><li>Land is not included. KIADB and SIPCOT allotment prices vary by area and year, so ask the agency or check the latest allotment notification.</li></ul>';
+  }
+  ['rt','ar','ty','cl','kv','dg','of'].forEach(function(i){$(i).addEventListener('input',run);$(i).addEventListener('change',run)});
+  run();
+  var sent=false;$('ce').addEventListener('change',function(){if(sent)return;sent=true;window.dataLayer=window.dataLayer||[];dataLayer.push({event:'tool_use',tool_name:'cost'});if(window.gtag)gtag('event','tool_use',{tool_name:'cost'})});
+})();
+</script>

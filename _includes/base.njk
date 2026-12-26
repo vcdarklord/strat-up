@@ -32,6 +32,8 @@
 {%- set crumbParent = null -%}
 {%- if parent == 'services' %}{% set crumbParent = {name: 'Services', url: '/services/'} %}
 {%- elif parent == 'join' %}{% set crumbParent = {name: 'Join us', url: '/join/'} %}
+{%- elif parent == 'tools' %}{% set crumbParent = {name: 'Free tools', url: '/tools/'} %}
+{%- elif parent == 'locations' %}{% set crumbParent = {name: 'Locations', url: '/locations/'} %}
 {%- elif '/playbook/' in page.url and page.url != '/playbook/' %}{% set crumbParent = {name: 'Playbook', url: '/playbook/'} %}
 {%- elif 'vendor-guide' in page.url %}{% set crumbParent = {name: 'Playbook', url: '/playbook/'} %}{% endif %}
 {%- if page.url != '/' and not noindex %}
@@ -66,7 +68,7 @@
 <footer>
   <div class="wrap">
     <span>© <script>document.currentScript.replaceWith(new Date().getFullYear())</script> STRAT UP. Bring us your toughest problem.</span>
-    <span><a href="/plant-setup/">Plant setup</a> · <a href="/capex-pmo/">Capex PMO</a> · <a href="/msme-growth/">MSME Growth</a> · <a href="/defence-entry/">Defence entry</a> · <a href="/playbook/">Playbook</a> · <a href="/about/">About</a> · <a href="/join/">Join us</a> · <a href="https://www.linkedin.com/company/strat-up-in/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.instagram.com/strat_up_in/" target="_blank" rel="noopener">Instagram</a> · <a href="/privacy/">Privacy</a></span>
+    <span><a href="/plant-setup/">Plant setup</a> · <a href="/capex-pmo/">Capex PMO</a> · <a href="/msme-growth/">MSME Growth</a> · <a href="/defence-entry/">Defence entry</a> · <a href="/playbook/">Playbook</a> · <a href="/tools/">Free tools</a> · <a href="/locations/">Locations</a> · <a href="/glossary/">Glossary</a> · <a href="/about/">About</a> · <a href="/join/">Join us</a> · <a href="https://www.linkedin.com/company/strat-up-in/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.instagram.com/strat_up_in/" target="_blank" rel="noopener">Instagram</a> · <a href="/privacy/">Privacy</a></span>
     <span class="foot-legal">STRAT UP is the trade name of a proprietorship firm owned by Vikash Choudhary, Bengaluru, Karnataka.</span>
   </div>
 </footer>

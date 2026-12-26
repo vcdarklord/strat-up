@@ -1,0 +1,21 @@
+---
+layout: base.njk
+parent: locations
+---
+<div class="wrap ab">
+  <div class="page-head">
+    <span class="tag">{{ tagline }}</span>
+    <h1>{{ headline }}</h1>
+    <p>{{ lede }}</p>
+  </div>
+  {% if facts %}<dl class="loc-facts">{% for f in facts %}<div><dt>{{ f.k }}</dt><dd>{{ f.v }}</dd></div>{% endfor %}</dl>{% endif %}
+  {{ content | safe }}
+  {% include "faq.njk" %}
+  <section class="ab-cta">
+    <h2>{{ ctaTitle or ("Setting up in " + place + "?") }}</h2>
+    <p>Tell us what you are making and where. We will come back with a first view of plan, budget and timeline, and the execution partners we would use.</p>
+    <p class="ab-cta-row"><a class="btn" href="tel:+919783385497" data-track="call_loc_{{ src }}">Call +91 97833 85497</a><a class="btn ghost" href="https://wa.me/919783385497?text={{ ('Hi STRAT UP, I would like to discuss a plant in ' + place + '.') | urlencode }}" target="_blank" rel="noopener" data-track="whatsapp_loc_{{ src }}">WhatsApp</a><a class="btn ghost" href="/?src=loc_{{ src }}#enquiry" data-track="enquiry_loc_{{ src }}">Send an enquiry</a></p>
+  </section>
+  <p class="src">Facts compiled from government notifications, parliamentary answers and reputable news reports, last reviewed {{ reviewed or 'December 2026' }}. Figures change, so confirm current details with the relevant agency before you commit. Spotted something out of date? <a href="/?src=loc_fix#enquiry">Tell us</a>.</p>
+</div>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":{{ ("Plant setup in " + place) | json | safe }},"serviceType":"Factory and manufacturing plant setup consulting","url":"https://strat-up.in{{ page.url }}","description":{{ description | json | safe }},"areaServed":{"@type":"Place","name":{{ place | json | safe }}{% if region %},"containedInPlace":{"@type":"State","name":{{ region | json | safe }}}{% endif %}},"provider":{"@type":"ProfessionalService","@id":"https://strat-up.in/#business","name":"STRAT UP","url":"https://strat-up.in/","telephone":"+919783385497"}}</script>
