@@ -169,7 +169,7 @@ h2.sec{font-size:1.5rem;margin:10px 0 16px}
 .tool-out .verdict{border-left:4px solid var(--orange);padding:6px 0 6px 14px;margin-bottom:14px}
 .tool-out .verdict b{display:block;color:#fff;font-size:1.15rem}
 .tool-out ul,.tool-out ol{padding-left:18px;color:var(--muted);font-size:.9rem;display:grid;gap:6px;margin:6px 0 12px}
-.tool-out h3{font-size:1rem;margin:14px 0 6px}
+.tool-out h3,.tool-out h2{font-size:1rem;margin:14px 0 6px}
 .gantt{display:grid;gap:8px;margin:8px 0 14px}
 .gantt .row{display:grid;grid-template-columns:minmax(120px,.9fr) 2fr;gap:10px;align-items:center;font-size:.84rem;color:var(--muted)}
 .gantt .bar{position:relative;height:16px;background:#0B1120;border-radius:8px}
