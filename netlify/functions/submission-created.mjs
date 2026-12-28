@@ -25,14 +25,37 @@ async function hs(path, token, init = {}) {
   return body;
 }
 
-// Create or update, retrying with only standard properties if a custom one is rejected.
+// Names of properties HubSpot rejected in a 400 response (missing property or invalid option).
+export function rejectedProps(body) {
+  const names = new Set();
+  for (const er of (body && body.errors) || []) {
+    for (const n of [].concat((er.context && er.context.propertyName) || [])) names.add(n);
+  }
+  const msg = String((body && body.message) || '');
+  for (const m of msg.matchAll(/"name":"([A-Za-z0-9_]+)"/g)) names.add(m[1]);
+  for (const m of msg.matchAll(/Property \\?"([A-Za-z0-9_]+)\\?" does not exist/g)) names.add(m[1]);
+  return [...names];
+}
+
+// Create or update. On a 400, drop only the rejected properties and retry;
+// if that still fails, retry with standard properties only.
 async function withFallback(fn, props, standardKeys) {
   try {
     return await fn(props);
   } catch (e) {
     if (e.status !== 400) throw e;
+    const bad = rejectedProps(e.body).filter((k) => !standardKeys.includes(k));
+    console.warn('HubSpot rejected properties:', bad.join(', ') || 'unknown', e.message);
+    if (bad.length) {
+      const trimmed = Object.fromEntries(Object.entries(props).filter(([k]) => !bad.includes(k)));
+      try {
+        return await fn(trimmed);
+      } catch (e2) {
+        if (e2.status !== 400) throw e2;
+        console.warn('Still rejected, retrying with standard properties only:', e2.message);
+      }
+    }
     const core = Object.fromEntries(Object.entries(props).filter(([k]) => standardKeys.includes(k)));
-    console.warn('Retrying with standard properties only:', e.message);
     return fn(core);
   }
 }

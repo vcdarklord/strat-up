@@ -659,7 +659,7 @@
 
   /* Source tracking: print strat-up.in/?src=card on the visiting card QR code */
   window.dataLayer = window.dataLayer || [];
-  function suSrc(){var c=function(v){return String(v||'').replace(/[^a-z0-9_]/gi,'').slice(0,40)};var p=new URLSearchParams(location.search);var s=c(p.get('src'));if(!s&&p.get('utm_source'))s=c(p.get('utm_source')+(p.get('utm_medium')?'_'+p.get('utm_medium'):''));var cur='';try{cur=sessionStorage.getItem('su_src')||'';}catch(e){}if(s){var internal=/^(tool_|loc_|tools$|glossary$|locations$|blog$)/i.test(s);var curExt=cur&&!/^(tool_|loc_|tools$|glossary$|locations$|blog$)/i.test(cur);var v=s;if(internal&&curExt)v=cur.split('__')[0]+'__'+s;else if(internal&&cur&&!curExt)v=s;try{sessionStorage.setItem('su_src',v.slice(0,80));}catch(e){}return v.slice(0,80);}return cur;}
+  function suSrc(){var c=function(v){return String(v||'').replace(/[^a-z0-9_]/gi,'').slice(0,40)};var p=new URLSearchParams(location.search);var s=c(p.get('src'));if(!s&&p.get('utm_source'))s=c(p.get('utm_source')+(p.get('utm_medium')?'_'+p.get('utm_medium'):''));var cur='';try{cur=sessionStorage.getItem('su_src')||'';}catch(e){}if(s){var internal=/^(tool_|loc_|tools$|glossary$|locations$|blog$|plant$|pmo$|msme$|defence$|hiring$|research$|gtm$|services$)/i.test(s);var curExt=cur&&!/^(tool_|loc_|tools$|glossary$|locations$|blog$|plant$|pmo$|msme$|defence$|hiring$|research$|gtm$|services$)/i.test(cur);var v=s;if(internal&&curExt)v=cur.split('__')[0]+'__'+s;else if(internal&&cur&&!curExt)v=s;try{sessionStorage.setItem('su_src',v.slice(0,80));}catch(e){}return v.slice(0,80);}return cur;}
   let src = suSrc() || 'direct';
   document.getElementById('src-field').value = src;
 
