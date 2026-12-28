@@ -52,6 +52,27 @@ export function splitName(name = '') {
   return { firstname: parts.slice(0, -1).join(' '), lastname: parts[parts.length - 1] };
 }
 
+// Fill the deal's "Service" dropdown (internal name: service) from the form's area.
+// Option values are read from HubSpot and matched by label; the three newest are
+// also known by value, in case the token cannot read property definitions.
+const KNOWN_SERVICE = {
+  'hiring for a plant or team': 'hiring_plant_team',
+  'market research or feasibility': 'market_research_feasibility',
+  'go to market and finding buyers': 'go_to_market_buyers',
+};
+export async function serviceValue(token, area) {
+  const key = String(area || '').trim().toLowerCase();
+  if (!key) return null;
+  try {
+    const prop = await hs('/crm/v3/properties/deals/service', token);
+    const opt = (prop.options || []).find((o) => String(o.label).trim().toLowerCase() === key || String(o.value).toLowerCase() === key);
+    if (opt) return opt.value;
+  } catch (e) {
+    console.warn('Could not read the Service property:', e.message);
+  }
+  return KNOWN_SERVICE[key] || null;
+}
+
 async function findPipeline(token, pipelineName, stageName) {
   const { results = [] } = await hs('/crm/v3/pipelines/deals', token);
   const norm = (s) => String(s || '').trim().toLowerCase();
@@ -117,14 +138,19 @@ export async function sendEnquiry(data, token, opts = {}) {
     message ? `Message: ${message}` : null,
   ].filter(Boolean).join('\n');
 
-  const dealProps = { dealname: `${who} · ${area}`.slice(0, 250), description, ...(pipeline ? { pipeline } : {}), ...(dealstage ? { dealstage } : {}) };
-  const deal = await hs('/crm/v3/objects/deals', token, {
-    method: 'POST',
-    body: JSON.stringify({
-      properties: dealProps,
-      associations: [{ to: { id: contact.id }, types: [{ associationCategory: 'HUBSPOT_DEFINED', associationTypeId: 3 }] }],
+  const service = await serviceValue(token, area);
+  const dealProps = { dealname: `${who} · ${area}`.slice(0, 250), description, ...(pipeline ? { pipeline } : {}), ...(dealstage ? { dealstage } : {}), ...(service ? { service } : {}) };
+  const deal = await withFallback(
+    (p) => hs('/crm/v3/objects/deals', token, {
+      method: 'POST',
+      body: JSON.stringify({
+        properties: p,
+        associations: [{ to: { id: contact.id }, types: [{ associationCategory: 'HUBSPOT_DEFINED', associationTypeId: 3 }] }],
+      }),
     }),
-  });
+    dealProps,
+    ['dealname', 'description', 'pipeline', 'dealstage'],
+  );
   return { contactId: contact.id, dealId: deal.id };
 }
 
