@@ -176,6 +176,11 @@ h2.sec{font-size:1.5rem;margin:10px 0 16px}
 .gantt .bar i{position:absolute;top:0;bottom:0;background:var(--orange);border-radius:8px;opacity:.9}
 .gantt .bar i.lo{opacity:.35}
 .tool-cta{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
+.est-send{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.est-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 14px}
+.est-grid input{width:100%;background:#0B1120;color:#fff;border:1.5px solid #374151;border-radius:10px;padding:10px 12px;font:inherit;font-size:.95rem}
+.est-grid input:focus{outline:none;border-color:var(--orange)}
+@media (max-width:560px){.est-grid{grid-template-columns:1fr}}
 @media (max-width:860px){.tool{grid-template-columns:1fr}.tool-out{position:static}}
 /* Glossary */
 .gl-jump{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 24px}

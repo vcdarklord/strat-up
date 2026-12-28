@@ -19,6 +19,10 @@ Key facts:
 - [Plant hiring and ramp up](https://strat-up.in/plant-hiring/): staffing plans and recruitment of plant heads, quality, engineering, supervisors and technicians, timed to start of production
 - [Go to market and buyer acquisition](https://strat-up.in/go-to-market/): B2B marketing for manufacturers and defence suppliers; buyer maps, capability statements, website and LinkedIn, vendor registration, trade shows and outreach
 
+## Proof
+
+- [Case studies](https://strat-up.in/case-studies/): DhaSh Defense Systems (50,000+ sq ft defence plant, bare leased shed to production in under 10 months, Rs 80 Cr+ capex, 18 zones) and A-THON AllTerrain (IDDM certified defence startup: MoD licensing, GeM, Rs 15 Cr equity round, 10+ IP filings, team to 50+)
+
 ## Guides
 
 - [Aerospace Park setup guide](https://strat-up.in/aerospace-park-vendor-guide/): build sequence, 26 vendor categories, approvals checklist and popular vendors for factories in KIADB Aerospace Park, the Hardware Park at Bagalur and North Bengaluru
