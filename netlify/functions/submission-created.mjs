@@ -131,7 +131,7 @@ export async function sendEnquiry(data, token, opts = {}) {
     lifecyclestage: 'lead',
     hs_lead_status: 'NEW',
     lead_source_detail: source,
-    lead_method: 'Enquiry form',
+    lead_method: 'enquiry_form', // internal value of the "Enquiry form" dropdown option
   };
   const contactStd = ['firstname', 'lastname', 'phone', 'company', 'lifecyclestage', 'hs_lead_status'];
 
