@@ -1,5 +1,5 @@
 // Runs automatically after Netlify accepts a form submission (event function).
-// Sends website enquiries to HubSpot as a contact plus a deal at "New enquiry".
+// Sends website enquiries and cost estimate requests to HubSpot as a contact plus a deal at "New enquiry".
 // Vendor and bench applications are ignored on purpose (supply side, not sales).
 //
 // Needs one environment variable in Netlify: HUBSPOT_TOKEN
@@ -106,36 +106,42 @@ async function findPipeline(token, pipelineName, stageName) {
   return { pipeline: pipeline.id, dealstage: stage && stage.id };
 }
 
-async function findContactByPhone(token, phone) {
-  if (!phone) return null;
+async function findContactBy(token, propertyName, value) {
+  if (!value) return null;
   const body = {
-    filterGroups: [{ filters: [{ propertyName: 'phone', operator: 'EQ', value: phone }] }],
-    properties: ['firstname', 'lastname', 'phone'],
+    filterGroups: [{ filters: [{ propertyName, operator: 'EQ', value }] }],
+    properties: ['firstname', 'lastname', 'phone', 'email'],
     limit: 1,
   };
   const r = await hs('/crm/v3/objects/contacts/search', token, { method: 'POST', body: JSON.stringify(body) });
   return r && r.results && r.results[0] ? r.results[0] : null;
 }
 
+// kind 'enquiry' is the main form; kind 'estimate' is "Email me this estimate" on the cost estimator.
 export async function sendEnquiry(data, token, opts = {}) {
+  const kind = opts.kind || 'enquiry';
   const phone = normalisePhone(data.phone);
+  const email = String(data.email || '').trim().toLowerCase();
   const source = String(data.source || 'direct').slice(0, 200);
-  const area = String(data.area || 'Not sure yet');
+  const area = String(data.area || (kind === 'estimate' ? 'Plant or facility setup' : 'Not sure yet'));
+  const estimate = String(data.estimate || '').trim().slice(0, 2000);
   const company = String(data.company || '').trim();
   const message = String(data.message || '').trim();
 
   const contactProps = {
     ...splitName(data.name),
     phone,
+    email,
     company,
     lifecyclestage: 'lead',
     hs_lead_status: 'NEW',
     lead_source_detail: source,
-    lead_method: 'enquiry_form', // internal value of the "Enquiry form" dropdown option
+    // Internal values of the "Lead method" dropdown options.
+    lead_method: kind === 'estimate' ? 'tool_estimate' : 'enquiry_form',
   };
-  const contactStd = ['firstname', 'lastname', 'phone', 'company', 'lifecyclestage', 'hs_lead_status'];
+  const contactStd = ['firstname', 'lastname', 'phone', 'email', 'company', 'lifecyclestage', 'hs_lead_status'];
 
-  let contact = await findContactByPhone(token, phone);
+  let contact = (await findContactBy(token, 'email', email)) || (await findContactBy(token, 'phone', phone));
   if (contact) {
     // Do not overwrite lifecycle on returning contacts; just refresh details.
     const { lifecyclestage, hs_lead_status, ...rest } = contactProps;
@@ -148,21 +154,24 @@ export async function sendEnquiry(data, token, opts = {}) {
   } else {
     contact = await withFallback(
       (p) => hs('/crm/v3/objects/contacts', token, { method: 'POST', body: JSON.stringify({ properties: p }) }),
-      contactProps, contactStd,
+      Object.fromEntries(Object.entries(contactProps).filter(([, v]) => v !== '' && v != null)), contactStd,
     );
   }
 
   const { pipeline, dealstage } = await findPipeline(token, opts.pipelineName || 'Plant setup', opts.stageName || 'New enquiry');
   const who = company || String(data.name || 'Website enquiry').trim();
   const description = [
+    kind === 'estimate' ? 'Requested: email of the plant setup cost estimate (reply within one working day)' : null,
     `Area: ${area}`,
     `Source: ${source}`,
-    `Phone: ${phone}`,
+    phone ? `Phone: ${phone}` : null,
+    email ? `Email: ${email}` : null,
     message ? `Message: ${message}` : null,
+    estimate ? `Estimate: ${estimate}` : null,
   ].filter(Boolean).join('\n');
 
   const service = await serviceValue(token, area);
-  const dealProps = { dealname: `${who} · ${area}`.slice(0, 250), description, ...(pipeline ? { pipeline } : {}), ...(dealstage ? { dealstage } : {}), ...(service ? { service } : {}) };
+  const dealProps = { dealname: `${who} · ${kind === 'estimate' ? 'Cost estimate' : area}`.slice(0, 250), description, ...(pipeline ? { pipeline } : {}), ...(dealstage ? { dealstage } : {}), ...(service ? { service } : {}) };
   const deal = await withFallback(
     (p) => hs('/crm/v3/objects/deals', token, {
       method: 'POST',
@@ -186,7 +195,9 @@ export const handler = async (event) => {
   } catch {
     return { statusCode: 400, body: 'Bad payload' };
   }
-  if (!payload || payload.form_name !== 'enquiry') return { statusCode: 200, body: 'Ignored' };
+  const kinds = { enquiry: 'enquiry', estimate: 'estimate' };
+  const kind = payload && kinds[payload.form_name];
+  if (!kind) return { statusCode: 200, body: 'Ignored' };
 
   const token = process.env.HUBSPOT_TOKEN;
   if (!token) {
@@ -197,6 +208,7 @@ export const handler = async (event) => {
     const r = await sendEnquiry(payload.data || {}, token, {
       pipelineName: process.env.HUBSPOT_PIPELINE,
       stageName: process.env.HUBSPOT_STAGE,
+      kind,
     });
     console.log('Sent enquiry to HubSpot', r);
     return { statusCode: 200, body: 'OK' };

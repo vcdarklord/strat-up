@@ -51,14 +51,32 @@ faqs:
         <input type="number" id="of" min="0" max="200000" step="500" value="3000"></div>
     </form>
 
-    <div class="tool-out" aria-live="polite">
+    <div class="tool-out">
       <div class="sub" style="margin:0">Indicative setup cost, excluding land, machines and GST</div>
-      <div class="big" id="ce-big"></div>
+      <div class="big" id="ce-big" aria-live="polite"></div>
       <div class="sub" id="ce-psf"></div>
       <table><thead><tr><th>Item</th><th style="text-align:right">Low</th><th style="text-align:right">High</th></tr></thead><tbody id="ce-rows"></tbody><tfoot><tr><td>Total</td><td class="n" id="ce-lo"></td><td class="n" id="ce-hi"></td></tr></tfoot></table>
       <div id="ce-rent"></div>
       <p class="note">Indicative 2026 ranges from market reports, vendor price lists and STRAT UP project experience. Items marked * are allowances where published prices are scarce. Get quotes before you commit capex.</p>
       <div class="tool-cta"><a class="btn" href="/?src=tool_cost#enquiry" data-track="tool_cost_enquiry">Get a costed plan for my site</a><a class="btn ghost" href="https://wa.me/919783385497?text=Hi%20STRAT%20UP%2C%20I%20used%20the%20cost%20estimator%20and%20would%20like%20to%20discuss%20my%20plant." target="_blank" rel="noopener" data-track="tool_cost_whatsapp">WhatsApp</a></div>
+      <div class="est-send">
+        <h2>Send me this estimate</h2>
+        <p class="note" style="margin-top:0">We will email you this estimate with a short note on what to check for your site, within one working day. No spam, and we never share your details.</p>
+        <form name="estimate" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field" id="est-form">
+          <input type="hidden" name="form-name" value="estimate">
+          <p hidden><label>Leave empty <input name="bot-field"></label></p>
+          <input type="hidden" name="source" id="est-src" value="tool_cost">
+          <input type="hidden" name="estimate" id="est-sum" value="">
+          <div class="est-grid">
+            <div><label for="est-name">Name</label><input id="est-name" name="name" required autocomplete="name"></div>
+            <div><label for="est-email">Work email</label><input id="est-email" name="email" type="email" required autocomplete="email"></div>
+            <div><label for="est-phone">Phone (optional)</label><input id="est-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
+            <div><label for="est-co">Company (optional)</label><input id="est-co" name="company" autocomplete="organization"></div>
+          </div>
+          <button class="btn" type="submit" id="est-btn" data-track="tool_cost_email">Email me this estimate</button>
+          <p class="note" id="est-msg" role="status" hidden></p>
+        </form>
+      </div>
     </div>
   </div>
 
@@ -107,9 +125,22 @@ faqs:
     $('ce-big').textContent=inr(lo)+' to '+inr(hi);
     $('ce-psf').textContent='About Rs '+Math.round(lo/T).toLocaleString('en-IN')+' to '+Math.round(hi/T).toLocaleString('en-IN')+' per sq ft of built area ('+T.toLocaleString('en-IN')+' sq ft).';
     $('ce-rent').innerHTML=rt==='lease'?'<h2>Plus rent</h2><ul><li>Monthly rent: about '+inr(T*18)+' to '+inr(T*32)+' (Rs 18 to 32 per sq ft per month, Grade B to Grade A).</li><li>Security deposit: commonly 3 to 6 months of rent, about '+inr(T*18*3)+' to '+inr(T*32*6)+'.</li><li>Escalation: usually about 5 percent a year.</li></ul>':'<h2>Plus land</h2><ul><li>Land is not included. KIADB and SIPCOT allotment prices vary by area and year, so ask the agency or check the latest allotment notification.</li></ul>';
+    var lab=function(i){var e=$(i);return e.options?e.options[e.selectedIndex].text:e.value};
+    $('est-sum').value=('Estimate '+inr(lo)+' to '+inr(hi)+' | '+lab('rt')+' | '+lab('ty')+' | Area '+A+' sq ft | Office '+O+' sq ft | Load '+kv+' kVA | DG '+lab('dg')+(C?' | Cleanroom '+C+' sq ft':'')+' || '+R.map(function(r){return r[0].replace(/ \*$/,'')+': '+inr(r[1])+' to '+inr(r[2])}).join('; ')).slice(0,1900);
   }
   ['rt','ar','ty','cl','kv','dg','of'].forEach(function(i){$(i).addEventListener('input',run);$(i).addEventListener('change',run)});
   run();
+  try{var ss=sessionStorage.getItem('su_src');if(ss&&ss.indexOf('tool_cost')<0)$('est-src').value=ss.split('__')[0]+'__tool_cost';}catch(e){}
+  $('est-form').addEventListener('submit',function(ev){
+    ev.preventDefault();var f=this,b=$('est-btn'),m=$('est-msg');run();b.disabled=true;b.textContent='Sending...';
+    fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})
+      .then(function(r){if(!r.ok)throw new Error(r.status);
+        m.hidden=false;m.textContent='Thank you. Your estimate is on its way to your inbox within one working day.';b.textContent='Sent';
+        var src=$('est-src').value;window.dataLayer=window.dataLayer||[];
+        if(window.gtag)gtag('event','generate_lead',{form_name:'estimate',lead_source:src});
+        dataLayer.push({event:'generate_lead_form',form_name:'estimate',lead_source:src});})
+      .catch(function(){m.hidden=false;m.textContent='Sorry, that did not go through. Please WhatsApp us on +91 97833 85497.';b.disabled=false;b.textContent='Email me this estimate';});
+  });
   var sent=false;$('ce').addEventListener('change',function(){if(sent)return;sent=true;window.dataLayer=window.dataLayer||[];dataLayer.push({event:'tool_use',tool_name:'cost'});if(window.gtag)gtag('event','tool_use',{tool_name:'cost'})});
 })();
 </script>
