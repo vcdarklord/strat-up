@@ -1,5 +1,6 @@
 ---
 title: What does a capex PMO actually do, and when do you need one?
+metaTitle: "What does a capex PMO do, and when do you need one?"
 description: What a capital project PMO does day to day, the signs your project needs one, and how to choose between an internal team, a large firm and an execution focused PMO.
 date: 2026-12-26
 author: vikash-choudhary
