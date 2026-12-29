@@ -24,6 +24,21 @@
 <meta name="facebook-domain-verification" content="aztqpbim4oownd76ytmpdusapxj2pe">
 <!-- Consent: notice only. Analytics and ads measurement always on. -->
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'granted',ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',functionality_storage:'granted',security_storage:'granted'});try{localStorage.removeItem('su_consent');}catch(e){}window.SU_CONSENT='granted';</script>
+<!-- Meta Pixel (STRAT UP Website, 1889041768896176): loaded here, not in Tag Manager. Website events in dataLayer are mirrored to Meta. -->
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1889041768896176');fbq('track','PageView');
+(function(){var P=location.pathname;
+if(/^\/(services|plant-setup|capex-pmo|msme-growth|defence-entry|market-research|plant-hiring|go-to-market|case-studies)\//.test(P))fbq('track','ViewContent',{content_name:P,content_category:'service'});
+function m(e){if(!e||typeof e!=='object'||!e.event||e.__fb)return;try{Object.defineProperty(e,'__fb',{value:1})}catch(x){e.__fb=1}var s=e.lead_source||'';
+switch(e.event){
+case 'generate_lead_form':
+ if(e.form_name==='booking')fbq('track','Schedule',{content_name:'booking',content_category:s,value:8000,currency:'INR'});
+ else if(e.form_name==='enquiry'||e.form_name==='estimate')fbq('track','Lead',{content_name:e.form_name,content_category:s,value:e.form_name==='estimate'?1000:5000,currency:'INR'});break;
+case 'lead_click':if(/^(call|whatsapp|email)/.test(e.lead_method||''))fbq('track','Contact',{content_name:e.lead_method,content_category:s,value:500,currency:'INR'});break;
+case 'tool_use':fbq('trackCustom','ToolUse',{tool_name:e.tool_name||''});break;
+case 'partner_application_form':case 'bench_application_form':fbq('track','SubmitApplication',{content_name:e.event});break;}}
+var dl=window.dataLayer=window.dataLayer||[];function scan(){for(var i=0;i<dl.length;i++)m(dl[i])}scan();var op=dl.push;dl.push=function(){var r=op.apply(dl,arguments);for(var j=0;j<arguments.length;j++)m(arguments[j]);return r};setInterval(scan,700);})();</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1889041768896176&ev=PageView&noscript=1"></noscript>
 <!-- Google Tag Manager -->
 <script>
   document.documentElement.classList.add("js");
