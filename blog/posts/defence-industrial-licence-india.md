@@ -1,5 +1,6 @@
 ---
 title: "Defence industrial licence in India: IDR Act or Arms Act, and how to apply"
+metaTitle: "Defence industrial licence in India: how to apply"
 description: Which defence products need an industrial licence in India, the difference between the IDR Act and the Arms Act, validity, where to apply and what buyers check after.
 date: 2026-12-26
 author: vikash-choudhary

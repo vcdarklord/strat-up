@@ -1,5 +1,6 @@
 ---
 title: "From one PSU customer to many: how MSMEs can diversify into defence and private OEMs"
+metaTitle: "How MSMEs can diversify into defence and private OEMs"
 description: A practical route for family run manufacturers to reduce dependence on one customer and win private OEM, infrastructure, renewables and defence work.
 date: 2026-12-26
 author: vikash-choudhary
