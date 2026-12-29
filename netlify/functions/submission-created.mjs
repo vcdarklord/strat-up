@@ -76,12 +76,21 @@ export function splitName(name = '') {
 }
 
 // Fill the deal's "Service" dropdown (internal name: service) from the form's area.
-// Option values are read from HubSpot and matched by label; the three newest are
-// also known by value, in case the token cannot read property definitions.
+// Option values are read from HubSpot and matched by label; every form option is
+// also mapped by value below, in case the token cannot read property definitions.
 const KNOWN_SERVICE = {
+  // Enquiry form "area" option (lower case) -> HubSpot Service internal value
+  'plant or facility setup': 'shed_to_production',
+  'capex or project pmo': 'capex_pmo',
+  'growth and diversification (msme)': 'msme_growth',
+  'defence licensing and tenders': 'defence_market_entry',
   'hiring for a plant or team': 'hiring_plant_team',
   'market research or feasibility': 'market_research_feasibility',
   'go to market and finding buyers': 'go_to_market_buyers',
+  'fundraising and governance': 'other',
+  'business setup and revenue': 'other',
+  'process improvement': 'other',
+  'not sure yet': 'other',
 };
 export async function serviceValue(token, area) {
   const key = String(area || '').trim().toLowerCase();
