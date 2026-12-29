@@ -25,6 +25,8 @@ Key facts:
 
 ## Guides
 
+- [KIADB Aerospace Park, Bengaluru: complete guide](https://strat-up.in/locations/kiadb-aerospace-park/): size, companies present, how KIADB allots plots, land cost, incentives, approvals and alternatives when no plot is available
+- [Industrial shed for rent in Bengaluru](https://strat-up.in/industrial-shed-for-rent-bangalore/): rents by area in 2026, lease terms, ten checks before signing, registration and fit out
 - [Aerospace Park setup guide](https://strat-up.in/aerospace-park-vendor-guide/): build sequence, 26 vendor categories, approvals checklist and popular vendors for factories in KIADB Aerospace Park, the Hardware Park at Bagalur and North Bengaluru
 - [How long does it take to set up a factory in Bengaluru?](https://strat-up.in/playbook/factory-setup-timeline-bengaluru/)
 - [Defence industrial licence in India: IDR Act or Arms Act, and how to apply](https://strat-up.in/playbook/defence-industrial-licence-india/)
@@ -42,6 +44,7 @@ Key facts:
 ## Locations
 
 - [Locations overview](https://strat-up.in/locations/)
+- [KIADB Aerospace Park, Devanahalli](https://strat-up.in/locations/kiadb-aerospace-park/)
 - [Peenya, Bengaluru](https://strat-up.in/locations/peenya/)
 - [Bommasandra, Jigani and Attibele, Bengaluru](https://strat-up.in/locations/bommasandra-jigani/)
 - [Doddaballapura, North Bengaluru](https://strat-up.in/locations/doddaballapura/)

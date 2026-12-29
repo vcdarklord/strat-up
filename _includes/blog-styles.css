@@ -201,3 +201,11 @@ h2.sec{font-size:1.5rem;margin:10px 0 16px}
 .ab-sec ul.ticks li{border-left:3px solid var(--orange);padding:2px 0 2px 12px;color:var(--muted)}
 .ab-sec ul.ticks b{color:#fff}
 .src{font-size:.8rem;color:var(--muted);margin-top:18px}.src a{color:var(--muted);text-decoration:underline}
+.ab-sec ol.ticks{list-style:none;counter-reset:tk;display:grid;gap:10px;margin:6px 0 14px;padding:0}
+.ab-sec ol.ticks li{counter-increment:tk;position:relative;padding:2px 0 2px 40px;color:var(--muted)}
+.ab-sec ol.ticks li::before{content:counter(tk);position:absolute;left:0;top:2px;width:28px;height:28px;border-radius:50%;background:rgba(255,122,26,.15);border:1px solid var(--orange);color:var(--orange);font-weight:700;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.ab-sec ol.ticks b{color:#fff}
+.rent-tbl{width:100%;border-collapse:collapse;font-size:.95rem}
+.rent-tbl th,.rent-tbl td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.rent-tbl th{color:#fff}.rent-tbl td{color:var(--muted)}.rent-tbl td:first-child{color:#fff;font-weight:600}.rent-tbl a{color:var(--orange)}
+@media (max-width:640px){.rent-tbl thead{display:none}.rent-tbl tr{display:block;border-bottom:1px solid var(--line);padding:10px 0}.rent-tbl td{display:block;border:0;padding:3px 0}.rent-tbl td:nth-child(2)::before{content:"Rent: ";color:#fff}.rent-tbl td:nth-child(3)::before{content:"Good for: ";color:#fff}}
